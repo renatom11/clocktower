@@ -14,8 +14,8 @@
   --gold: #e0b052; --gold-2: #f3cd7a;
   --good: #73adf0; --evil: #f06e64; --good-bg: rgba(115,173,240,.12); --evil-bg: rgba(240,110,100,.12);
   /* labs: light versions for lines and bars on the dark page; ink versions for the mark on a token's face */
-  --anth-lt: #e48a63; --oai-lt: #5cb8cb; --mixed-lt: #ad91d4;
-  --anth: #aa4626; --oai: #165c6c; --mixed: #6a4c8c;
+  --anth-lt: #e48a63; --oai-lt: #5cb8cb; --goog-lt: #7cc488; --mixed-lt: #ad91d4;
+  --anth: #aa4626; --oai: #165c6c; --goog: #2f6e39; --mixed: #6a4c8c;
   /* the token (and chart markers) */
   --outline: #08060a; --wood: #3a2418; --wood-2: #684428; --parch: #e4d2aa; --parch-hi: #f4e3b6;
   /* chart ink on the dark page (names kept for the chart code in site.js) */
@@ -114,6 +114,7 @@ pre code { background: none; padding: 0; font-size: .82rem; color: var(--text-2)
 .tok svg { width: 58%; height: 58%; }
 .tok.Anthropic { color: var(--anth); }
 .tok.OpenAI { color: var(--oai); }
+.tok.Google { color: var(--goog); }
 .tok.Mixed svg { width: 40%; height: 40%; }
 .tok.Mixed { grid-auto-flow: column; }
 .tok.Mixed .a { color: var(--anth); } .tok.Mixed .o { color: var(--oai); }
@@ -170,7 +171,7 @@ table.board .labname { display: block; font-size: .78rem; color: var(--faint); f
 table.board .barcell { width: 32%; min-width: 140px; }
 .bar { position: relative; height: 16px; }
 .bar .fill { position: absolute; left: 0; top: 4px; bottom: 4px; opacity: .85; }
-.bar .fill.Anthropic { background: var(--anth-lt); } .bar .fill.OpenAI { background: var(--oai-lt); } .bar .fill.Mixed { background: var(--mixed-lt); }
+.bar .fill.Anthropic { background: var(--anth-lt); } .bar .fill.OpenAI { background: var(--oai-lt); } .bar .fill.Google { background: var(--goog-lt); } .bar .fill.Mixed { background: var(--mixed-lt); }
 .bar .ci { position: absolute; top: 50%; height: 1.5px; margin-top: -.75px; background: var(--text-2); }
 .bar .ci::before, .bar .ci::after { content: ""; position: absolute; top: -2px; width: 1.5px; height: 5px; background: var(--text-2); }
 .bar .ci::before { left: 0; } .bar .ci::after { right: 0; }
@@ -435,26 +436,17 @@ details.think .body { margin-top: 4px; padding: 9px 12px; background: var(--surf
 .tally.block { padding: 0; }
 .grow-g > * { line-height: 1.3; }
 
-/* Home: featured row (video, essay, games, play) above the leaderboard */
+/* Home: the video essay above the leaderboard, and the newest model in one line */
 .hero .wrap { padding-top: 56px; padding-bottom: 44px; }
-.feature-grid { display: grid; gap: 16px; }
-.feature-grid.has-video { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: stretch; }
-.feature-links { display: grid; gap: 12px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.feature-grid.has-video .feature-links { grid-template-columns: 1fr; }
-.feature-card { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 64px;
-  background: var(--surface); border: 1px solid var(--rule); padding: 16px 18px; color: var(--text); }
-.feature-card:hover { border-color: var(--gold); text-decoration: none; color: var(--text); }
-.feature-card b { color: var(--gold); font-size: 1.1rem; line-height: 1.3; }
-.feature-card:not([href]) { opacity: .6; }
-.feature-card:not([href]):hover { border-color: var(--rule); }
-@media (max-width: 900px) {
-  .feature-grid.has-video { grid-template-columns: 1fr; }
-  .feature-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .feature-grid.has-video .feature-links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
+.feature-video { max-width: 880px; margin: 0 auto; }
 @media (max-width: 600px) {
   .hero .wrap { padding-top: 32px; padding-bottom: 28px; }
-  .feature-links, .feature-grid.has-video .feature-links { grid-template-columns: 1fr; gap: 8px; }
-  .feature-card { min-height: 0; padding: 14px 16px; }
-  .feature-card b { font-size: 1.05rem; }
 }
+
+/* Footnote-style text, folded away: a small "+ label" line that opens in place. */
+details.fn { margin-top: 8px; font-size: .85rem; color: var(--faint); }
+details.fn summary { cursor: pointer; list-style: none; min-height: 28px; display: inline-flex; align-items: center; }
+details.fn summary::-webkit-details-marker { display: none; }
+details.fn summary::before { content: "+ "; white-space: pre; } details.fn[open] summary::before { content: "− "; }
+details.fn summary:hover { color: var(--text-2); }
+details.fn p { margin: 2px 0 0; max-width: 75ch; }

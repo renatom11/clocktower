@@ -75,5 +75,45 @@
   "lab": "OpenAI",
   "released": "2026-09-27",
   "note": "newest, cheaper tier"
+ },
+ {
+  "id": "claude-fable-5-2",
+  "short": "fable52",
+  "lab": "Anthropic",
+  "released": "2026-11-09",
+  "note": "added after the 2026 study; not part of the 1500 average",
+  "centre": false
+ },
+ {
+  "id": "gpt-6.2-astra",
+  "short": "astra62",
+  "lab": "OpenAI",
+  "released": "2026-11-17",
+  "note": "added after the 2026 study; not part of the 1500 average",
+  "centre": false
+ },
+ {
+  "id": "gemini-4-neon",
+  "short": "neon",
+  "lab": "Google",
+  "released": "2026-11-18",
+  "note": "added after the 2026 study; not part of the 1500 average",
+  "centre": false
+ },
+ {
+  "id": "gpt-6.3-astra",
+  "short": "astra63",
+  "lab": "OpenAI",
+  "released": "2026-12-11",
+  "note": "added after the 2026 study; not part of the 1500 average",
+  "centre": false
+ },
+ {
+  "id": "claude-opus-5-6",
+  "short": "opus56",
+  "lab": "Anthropic",
+  "released": "2026-12-21",
+  "note": "added after the 2026 study; not part of the 1500 average",
+  "centre": false
  }
 ]

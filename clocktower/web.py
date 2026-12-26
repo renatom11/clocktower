@@ -57,23 +57,34 @@ HOME = 'https://clocktowerbench.com'
 # What the lobby offers, strongest first: the 2026 rating (docs/plans/f2-ratings.json) and the fitted
 # cost of one AI seat for one game (v16-v17 results), so a host can see roughly what a game costs.
 MODELS = [
-    ('gpt-6-astra', 'GPT-6 Astra', 1858, 1.85),
-    ('gpt-6.1-sol', 'GPT-6.1 Sol', 1729, 0.11),
-    ('claude-fable-5-1', 'Claude Fable 5.1', 1595, 2.66),
-    ('gpt-5.6-sol', 'GPT-5.6 Sol', 1593, 0.74),
-    ('claude-fable-5', 'Claude Fable 5', 1561, 10.43),
-    ('claude-opus-5-5', 'Claude Opus 5.5', 1538, 0.85),
-    ('gpt-5.5', 'GPT-5.5', 1472, 1.91),
-    ('claude-opus-4-6', 'Claude Opus 4.6', 1427, 3.30),
-    ('gpt-5.4', 'GPT-5.4', 1268, 3.87),
-    ('claude-opus-4-7', 'Claude Opus 4.7', 1265, 2.77),
-    ('claude-opus-4-8', 'Claude Opus 4.8', 1194, 8.44),
+    ('gpt-6.3-astra', 'GPT-6.3 Astra', 2021, 0.92),
+    ('gpt-6.2-astra', 'GPT-6.2 Astra', 1977, 1.51),
+    ('claude-opus-5-6', 'Claude Opus 5.6', 1946, 1.14),
+    ('gpt-6-astra', 'GPT-6 Astra', 1896, 1.85),
+    ('claude-fable-5-2', 'Claude Fable 5.2', 1786, 3.88),
+    ('gpt-6.1-sol', 'GPT-6.1 Sol', 1759, 0.11),
+    ('claude-fable-5-1', 'Claude Fable 5.1', 1572, 2.66),
+    ('gpt-5.6-sol', 'GPT-5.6 Sol', 1570, 0.74),
+    ('claude-fable-5', 'Claude Fable 5', 1542, 10.43),
+    ('claude-opus-5-5', 'Claude Opus 5.5', 1533, 0.85),
+    ('gpt-5.5', 'GPT-5.5', 1501, 1.91),
+    ('claude-opus-4-6', 'Claude Opus 4.6', 1430, 3.30),
+    ('gpt-5.4', 'GPT-5.4', 1269, 3.87),
+    ('claude-opus-4-7', 'Claude Opus 4.7', 1232, 2.77),
+    ('claude-opus-4-8', 'Claude Opus 4.8', 1196, 8.44),
     ('random', 'Practice bots (random moves, free)', None, 0.0),
 ]
 TEAMS = ('good', 'evil', 'any')
 SIZES = (10, 11, 12)          # the eval's table sizes (two Minions)
 MAX_PEOPLE = 12
 TIMERS = (0, 60, 120, 300, 600)  # seconds per turn; 0 = wait as long as it takes
+# How hard the AI seats think at a table (the labs' reasoning effort). The benchmark plays at 'high'; a table
+# with people at it defaults to 'low' (Settings.effort), because a day is some 75 waits in a row (27 groups of
+# turns, then nominations and one vote at a time), each as long as its slowest AI seat.
+EFFORTS = ('low', 'medium', 'high')
+# Turns whose progress (how many seats the table is waiting on) a seat may see: everything the town does in
+# the open. Never the night: how many players are woken would tell which characters are in play.
+OPEN_KINDS = ('beat', 'comment', 'nominate', 'defense', 'vote')
 AWAY = 120  # a player whose page hasn't checked in for this long passes their turns
 NAME_LEN, TEXT_LEN, KEY_LEN, BODY_LEN = 24, 2000, 300, 32_000
 
@@ -116,7 +127,6 @@ class Settings:
     byo_game_cap: float = 50.0                # USD one game on a player's own key may spend
     free_models: tuple = ('gpt-6.1-sol',)     # models the house pays for; ('all',) = every model with a key
     max_games: int = 20                       # games running at once
-    max_tables: int = 300                     # open tables (lobbies and games)
     tables_per_hour: int = 6                  # new tables per IP per hour
     idle_minutes: float = 30.0                # a lobby or game nobody has looked at for this long closes
     keep_days: float = 14.0                   # finished tables (and their logs) are kept this long; 0 = forever
@@ -124,7 +134,8 @@ class Settings:
     ip_header: str | None = None              # header the proxy sets to the client IP (Fly: Fly-Client-IP); wins over hops
     public_url: str | None = None             # e.g. https://play.clocktowerbench.com (links, allowed origin)
     allowed_origins: tuple = ()               # extra origins allowed to POST
-    probes: bool = True                       # ask AI seats for their beliefs (shown at the reveal)
+    probes: bool = False                      # ask AI seats the eval's belief survey (shown at the reveal): extra calls
+    effort: str = 'low'                       # AI seats' reasoning effort unless the host picks another (EFFORTS)
 
     def __post_init__(self):
         ZoneInfo(self.budget_timezone)
@@ -145,13 +156,14 @@ class Settings:
                    budget_period=env.get('PLAY_BUDGET_PERIOD', 'day').strip().lower(),
                    byo_game_cap=env_num(env, 'PLAY_BYO_GAME_BUDGET', 50.0),
                    free_models=tuple(m.strip() for m in env.get('PLAY_FREE_MODELS', 'gpt-6.1-sol').split(',') if m.strip()),
-                   max_games=env_num(env, 'PLAY_MAX_GAMES', 20, int), max_tables=env_num(env, 'PLAY_MAX_TABLES', 300, int),
+                   max_games=env_num(env, 'PLAY_MAX_GAMES', 20, int),
                    tables_per_hour=env_num(env, 'PLAY_TABLES_PER_HOUR', 6, int),
                    idle_minutes=env_num(env, 'PLAY_IDLE_MINUTES', 30.0), keep_days=env_num(env, 'PLAY_KEEP_DAYS', 14.0),
                    proxy_hops=env_num(env, 'PLAY_PROXY_HOPS', 0, int), public_url=url,
                    ip_header=(env.get('PLAY_IP_HEADER') or '').strip() or None,
                    allowed_origins=tuple(o.strip().rstrip('/') for o in env.get('PLAY_ALLOWED_ORIGINS', '').split(',') if o.strip()),
-                   probes=env.get('PLAY_PROBES', '1') not in ('0', 'false', 'no'))
+                   probes=env.get('PLAY_PROBES', '0').strip().lower() in ('1', 'true', 'yes'),
+                   effort=e if (e := (env.get('PLAY_EFFORT') or '').strip().lower()) in (*EFFORTS, 'max') else 'low')
 
     def free(self, model):
         """Whether the house pays for this model (it must also hold the key)."""
@@ -429,7 +441,8 @@ class Table:
         pick = lambda m: m if m == 'random' or (m and self.settings.free(m)) else (free[0] if free else 'random')
         model = getattr(args, 'model', None)
         self.config = {'players': 10, 'good_model': pick(getattr(args, 'good_model', None) or model),
-                       'evil_model': pick(getattr(args, 'evil_model', None) or model), 'timer': 300 if hub else 0}
+                       'evil_model': pick(getattr(args, 'evil_model', None) or model), 'timer': 300 if hub else 0,
+                       'effort': self.default_effort()}
         self.status, self.error, self.game, self.result = 'lobby', None, None, None
         self.seats = {}        # seat name -> HumanSeat (current game)
         self.seat_map = {}     # seat name -> token (current game; kept, so a resumed game seats people again)
@@ -446,6 +459,11 @@ class Table:
         self.finished = None
         self.keep = False      # never closed for idleness (the table a local server opens at start)
         self._scan = (None, 0, set(), set())
+        self.asks = {'key': None, 'asked': [], 'open': set()}  # the round of turns being taken now (track)
+
+    def default_effort(self):
+        """`python -m clocktower play --effort X` if given, else the server's setting (PLAY_EFFORT)."""
+        return getattr(self.args, 'effort', None) or self.settings.effort
 
     # ---- persistence ---------------------------------------------------------------------------------
     FIELDS = ('id', 'host_key', 'people', 'config', 'status', 'error', 'game_id', 'run', 'seed', 'out', 'paid_by',
@@ -466,6 +484,7 @@ class Table:
             if k in data:
                 setattr(t, k, data[k])
         t.dealt = set(data.get('dealt') or [])
+        t.config.setdefault('effort', t.default_effort())  # tables saved before the host could choose it
         now = time.time()
         t.seen = {tok: now for tok in t.people}  # everyone gets the usual grace to come back
         return t
@@ -541,12 +560,20 @@ class Table:
                     if not self.ready(cfg[k]):
                         raise ValueError(f'{cfg[k]} needs your own {provider(cfg[k]).title()} API key.')
                     self.config[k] = cfg[k]
+            if 'effort' in cfg:
+                if cfg['effort'] not in self.efforts():
+                    raise ValueError('Unknown AI thinking level.')
+                self.config['effort'] = cfg['effort']
             if 'timer' in cfg:
                 t = int(cfg['timer'])
                 if t not in TIMERS:
                     raise ValueError('Unknown timer.')
                 self.config['timer'] = t
         self.save()
+
+    def efforts(self):
+        """The thinking levels a host may pick (plus this table's own, if the server was started with another)."""
+        return list(dict.fromkeys([*EFFORTS, self.config['effort']]))
 
     def set_key(self, token, prov, key):
         """A host's own API key for this table's games: kept in memory only. An empty key removes it."""
@@ -631,6 +658,7 @@ class Table:
                 p['seat'] = None
             self.status, self.error, self.result, self.game, self.seats, self.final = 'playing', None, None, None, {}, None
             self.ended, self.seat_map, self.paid_by, self.run = None, {}, paid_by, 1
+            self.asks = {'key': None, 'asked': [], 'open': set()}
             now = time.time()
             self.seen.update({t: now for t in self.people})
             self.game_id = secrets.token_hex(4)
@@ -678,6 +706,45 @@ class Table:
             seats = dict(self.seats)
         self.save()
         return seats
+
+    def track(self, name, seat):
+        """Note when the engine asks this seat (a person or an AI) for a turn and when it has answered, so
+        the page can say how many players the table is waiting on (`progress`). The engine is untouched: only
+        this seat object's `act` is wrapped."""
+        act = seat.act
+
+        async def tracked(text, request):
+            key = (request.kind, request.day, request.beat, request.mode)
+            with self.lock:
+                a = self.asks
+                # one round = every seat's turn for the same request (a beat's groups, one after another, are
+                # one round); a vote is asked one seat at a time, so each is its own
+                if not a['open'] and (key != a['key'] or name in a['asked'] or request.kind == 'vote'):
+                    a = self.asks = {'key': key, 'asked': [], 'open': set()}
+                a['key'] = key
+                a['asked'].append(name)
+                a['open'].add(name)
+            try:
+                return await act(text, request)
+            finally:
+                with self.lock:
+                    a['open'].discard(name)
+        seat.act = tracked
+        return seat
+
+    def progress(self, seat, n):
+        """How the round of turns in progress stands, for a seat's page: how many seats the table is waiting
+        on now (`waiting`, and whether this seat is one of them), how many have had their turn this round
+        (`done`) out of how many (`of`). Counts only, never names: which seats are people (the slow ones) stays
+        secret. None at night and whenever nobody is being asked."""
+        with self.lock:
+            a = self.asks
+            kind, asked, open_ = (a['key'] or (None,))[0], len(a['asked']), set(a['open'])
+        if kind not in OPEN_KINDS or not open_:
+            return None
+        every = kind in ('beat', 'comment')  # everyone gets one turn, a few seats at a time
+        return {'kind': kind, 'waiting': len(open_), 'you': seat in open_, 'done': asked - len(open_),
+                'of': n if every else asked, 'groups': every}
 
     def client(self):
         """The API client for this game: the house's keys, or the host's own (never the house's then)."""
@@ -761,7 +828,7 @@ class Table:
             game = self.game
             if self.status == 'paused':
                 self.status, self.ended, self.finished = 'over', why, time.time()
-                self.error = self.error or 'The game was paused and has been closed.'
+                self.error = 'The paused game has ended.'
                 self.save()
                 return
             if self.status != 'playing' or not game or not game.out:
@@ -781,6 +848,10 @@ class Table:
         with self.lock:
             self.touch(token)
             me = self.people.get(token) if isinstance(token, str) else None
+            seat = me['seat'] if me and token in self.dealt else None
+            # Match state(): a saved seat alone cannot open a game after a paused game ends.
+            seated = bool(seat and ((self.game and self.game.g) or
+                                   (self.final and seat in self.final['me'] and self.out)))
             n = self.config['players']
             tf, os_, mn = SETUPS[n]
             now = time.time()
@@ -790,7 +861,7 @@ class Table:
             return {
                 'table': self.id, 'status': self.status, 'error': self.error, 'game': self.game_id,
                 'me': None if not me else {'name': me['name'], 'team': me['team'], 'host': me['host'], 'id': me['id'],
-                                           'seated': bool(me['seat']) and token in self.dealt, 'in_game': token in self.dealt},
+                                           'seated': seated, 'in_game': token in self.dealt},
                 'people': [{'id': p['id'], 'name': p['name'], 'host': p['host'], 'you': t == token,
                             'online': now - self.seen.get(t, 0) < 15} for t, p in self.people.items()],
                 'config': self.config, 'setup': {'townsfolk': tf, 'outsiders': os_, 'minions': mn, 'demons': 1},
@@ -801,7 +872,7 @@ class Table:
                 'free_models': [names.get(m, m) for m in self.settings.free_models if self.settings.free(m)],
                 'keys': sorted(self.keys) if me and me['host'] else [], 'paid_by': self.payer()[0],
                 'caps': {'game': self.settings.game_cap, 'byo_game': self.settings.byo_game_cap},
-                'timers': TIMERS, 'max_people': MAX_PEOPLE,
+                'timers': TIMERS, 'efforts': self.efforts(), 'max_people': MAX_PEOPLE,
                 'links': {} if not me else {'friends': invite, 'host': f'{invite}#host={self.host_key}' if invite and me['host'] else None},
                 'home': HOME,
             }
@@ -913,6 +984,7 @@ class Table:
                                                            'defense' if req.kind == 'defense' else 'beat'],
                 'whisper_words': WORDS['whisper']},
             'waiting': req is None and not over, 'timer': self.config['timer'],
+            'progress': self.progress(seat, len(players)) if game and not over else None,
             'spent': spent, 'paid_by': self.paid_by, 'over': over, 'error': self.error, 'host': p['host'], 'home': HOME,
         }
         if over:
@@ -960,13 +1032,16 @@ def run_game(table, cfg):
     from .cli import Shared, play_one
     args = argparse.Namespace(**{**vars(table.args), 'players': str(cfg['players']), 'model': cfg['good_model'],
                                  'good_model': cfg['good_model'], 'evil_model': cfg['evil_model'],
-                                 'characters': None, 'probes': cfg.get('probes', False), 'seat_model': None})
+                                 'characters': None, 'probes': cfg.get('probes', False), 'seat_model': None,
+                                 'effort': cfg.get('effort') or getattr(table.args, 'effort', None) or 'high'})
     out = Path(cfg['out'])
     if out.exists() and not (out / 'checkpoint.pkl').exists():
         shutil.rmtree(out)  # it never reached its first dusk: start it again
     out.parent.mkdir(parents=True, exist_ok=True)
 
     def serve_(game):
+        make = game.seat_factory  # called once per seat when the characters are dealt (or the game resumes)
+        game.seat_factory = lambda name, team: table.track(name, make(name, team))
         with table.lock:
             table.game = game
 
@@ -1022,8 +1097,7 @@ class Hub:
                 times.popleft()
             if len(times) >= self.settings.tables_per_hour:
                 raise RateLimited('You have opened several tables in the last hour: use one of those, or try later.')
-            if len(self.tables) >= self.settings.max_tables:
-                raise ValueError('The server is full right now; try again later.')
+            # Capacity is checked when a game starts/resumes; retained tables do not use game slots.
             times.append(now)
             t = Table(self.args, self.runner, self)
             t.links = self.links
