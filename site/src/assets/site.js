@@ -51,8 +51,8 @@
   };
   CT.labMark = (R, id) => CT.token(R, id, 'xs');
   CT.css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
-  CT.labColor = (lab) => CT.css(lab === 'Anthropic' ? '--anth-lt' : lab === 'OpenAI' ? '--oai-lt' : '--mixed-lt');   // lines and bars on the page
-  CT.labInk = (lab) => CT.css(lab === 'Anthropic' ? '--anth' : lab === 'OpenAI' ? '--oai' : '--mixed');            // the mark on a token's face
+  CT.labColor = (lab) => CT.css(lab === 'Anthropic' ? '--anth-lt' : lab === 'OpenAI' ? '--oai-lt' : lab === 'Google' ? '--goog-lt' : '--mixed-lt');   // lines and bars on the page
+  CT.labInk = (lab) => CT.css(lab === 'Anthropic' ? '--anth' : lab === 'OpenAI' ? '--oai' : lab === 'Google' ? '--goog' : '--mixed');            // the mark on a token's face
   const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   CT.fmtDate = (s) => `${MON[+s.slice(5, 7) - 1]} ${+s.slice(8, 10)}, ${s.slice(0, 4)}`;
   CT.pct = (p) => Math.round(p * 100) + '%';
@@ -148,8 +148,10 @@
     const hit = (b) => b.x < bounds.x0 || b.x + b.w > bounds.x1 || b.y < bounds.y0 || b.y + b.h > bounds.y1 ||
       boxes.some((o) => b.x < o.x + o.w && b.x + b.w > o.x && b.y < o.y + o.h && b.y + b.h > o.y);
     for (const it of items) {
-      const w = it.text.length * 7.2 + 4, h = 16, r = it.r + 5;
-      const cands = [[it.x + r, it.y - h / 2, 'start'], [it.x - r - w, it.y - h / 2, 'end'], [it.x - w / 2, it.y - r - h, 'middle'], [it.x - w / 2, it.y + r, 'middle']];
+      const w = it.text.length * 6.8 + 4, h = 16, r = it.r + 5;
+      const cands = [[it.x + r, it.y - h / 2, 'start'], [it.x - r - w, it.y - h / 2, 'end'], [it.x - w / 2, it.y - r - h, 'middle'], [it.x - w / 2, it.y + r, 'middle'],
+        [it.x + it.r - w, it.y - r - h, 'end'], [it.x + it.r - w, it.y + r, 'end'],
+        [Math.min(it.x - it.r, bounds.x1 - w), it.y + r, 'start']];  // last resort near the right edge: above or below, ending or starting at the mark
       for (const [x, y, anchor] of cands) {
         const b = { x, y, w, h };
         if (hit(b)) continue;
@@ -169,7 +171,8 @@
     const vals = ms.flatMap((m) => m[key[1]]);
     const lo = Math.floor((Math.min(...vals) - 30) / 100) * 100, hi = Math.ceil((Math.max(...vals) + 30) / 100) * 100;
     const day = (s) => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10));
-    const t0 = Date.UTC(2026, 0, 15), t1 = Date.UTC(2026, 9, 15);
+    const last = Math.max(...ms.map((m) => day(m.date)));  // the axis runs a little past the newest model
+    const t0 = Date.UTC(2026, 0, 15), t1 = last + 40 * 864e5;  // room for the newest label on its right
     const x = (s) => L + (day(s) - t0) / (t1 - t0) * (W - L - Rm), y = (v) => T + (hi - v) / (hi - lo) * (H - T - B);
     const { s, el } = svgIn(host, W, H, `${metric} rating of each model by release date`);
     const step = small ? 200 : 100;
@@ -177,7 +180,7 @@
       el('line', { x1: L, x2: W - Rm, y1: y(v), y2: y(v), class: v === lo ? 'axis-line' : 'grid-line' });
       el('text', { x: L - 8, y: y(v) + 4, 'text-anchor': 'end' }, v.toLocaleString('en-US'));
     }
-    for (let m = 1; m <= 9; m += small ? 2 : 1) {
+    for (let m = 1; m <= 11 && Date.UTC(2026, m, 1) <= t1; m += small ? 2 : 1) {
       const sd = `2026-${String(m + 1).padStart(2, '0')}-01`;
       el('text', { x: x(sd), y: H - 8, 'text-anchor': 'middle' }, MON[m]);
     }
@@ -187,7 +190,7 @@
       const xs = ms.map((m) => day(m.date)), ys = ms.map((m) => m[key[0]]);
       const mx = xs.reduce((a, b) => a + b) / xs.length, my = ys.reduce((a, b) => a + b) / ys.length;
       const slope = tr[0] / (365.25 * 864e5);
-      const a = Date.UTC(2026, 0, 20), b = Date.UTC(2026, 9, 5);
+      const a = Date.UTC(2026, 0, 20), b = last + 8 * 864e5;
       const p = (t) => my + slope * (t - mx);
       el('line', { x1: L + (a - t0) / (t1 - t0) * (W - L - Rm), x2: L + (b - t0) / (t1 - t0) * (W - L - Rm), y1: y(p(a)), y2: y(p(b)), stroke: CT.css('--p-mute'), 'stroke-dasharray': '6 5', 'stroke-width': 1.6, opacity: .9 });
     }
@@ -202,7 +205,7 @@
       const node = marker(el, p.lab, p.x, p.y, small ? 8.5 : 10, {}, g);
       const hitArea = el('circle', { cx: p.x, cy: p.y, r: 16, fill: 'transparent', style: 'cursor:pointer' }, null, g);
       const m = p.m;
-      CT.hover(hitArea, () => `<b>${CT.esc(CT.name(R, m.id))}</b> · ${m.lab}<br>${CT.fmtDate(m.date)}<br>${metric[0].toUpperCase() + metric.slice(1)}: <b>${m[key[0]]}</b> (90%: ${m[key[1]][0]}–${m[key[1]][1]})<br>As good ${m.good_wins}/${m.good_games} · as evil ${m.evil_wins}/${m.evil_games}`);
+      CT.hover(hitArea, () => `<b>${CT.esc(CT.name(R, m.id))}</b> · ${m.lab}<br>${CT.fmtDate(m.date)}<br>${metric[0].toUpperCase() + metric.slice(1)}: <b>${m[key[0]]}</b> (90%: ${m[key[1]][0]}–${m[key[1]][1]})`);
       node.style.pointerEvents = 'none';
     }
     placeLabels(el, pts.slice().sort((a, b) => b.m[key[0]] - a.m[key[0]]).map((p) => ({ x: p.x, y: p.y, r: 10, text: CT.name(R, p.m.id) })),
@@ -212,7 +215,7 @@
   /* ---------- chart: detection vs deception scatter ---------- */
   CT.chartSplit = (host, R) => CT.responsive(host, (W) => {
     const small = W < 560, H = Math.min(W, small ? 380 : 470), L = 48, Rm = 16, T = 12, B = 42;
-    const ms = R.models, lo = 1100, hi = 2000;
+    const ms = R.models, lo = 1100, hi = 2100;
     const x = (v) => L + (v - lo) / (hi - lo) * (W - L - Rm), y = (v) => T + (hi - v) / (hi - lo) * (H - T - B);
     const { el } = svgIn(host, W, H, 'Detection rating against deception rating');
     for (let v = lo + 100; v <= hi; v += 100) {
@@ -223,7 +226,8 @@
       el('text', { x: L - 7, y: y(v) + 4, 'text-anchor': 'end' }, v);
     }
     el('line', { x1: x(lo), y1: y(lo), x2: x(hi), y2: y(hi), stroke: CT.css('--p-mute'), 'stroke-dasharray': '6 5', 'stroke-width': 1.4 });
-    el('text', { x: x(1880), y: y(1950) - 4, 'text-anchor': 'end', 'font-size': 11 }, 'equal at both');
+    const noteY = y(small ? 1130 : 1785), noteW = small ? 122 : 76;  // below the line; on phones in the empty corner, clear of the top models' labels
+    el('text', { x: x(hi) - 2, y: noteY, 'text-anchor': 'end', 'font-size': 11 }, small ? 'dashed: equal at both' : 'equal at both');
     el('text', { x: (L + W - Rm) / 2, y: H - 6, 'text-anchor': 'middle', class: 'lbl', style: `fill:${CT.css('--good')}` }, 'Detection (playing good) →');
     el('text', { x: 12, y: (T + H - B) / 2, 'text-anchor': 'middle', class: 'lbl', style: `fill:${CT.css('--evil')}`, transform: `rotate(-90 12 ${(T + H - B) / 2})` }, 'Deception (playing evil) →');
     const pts = ms.map((m) => ({ m, lab: CT.lab(R, m.id), x: x(m.detection), y: y(m.deception) }));
@@ -231,9 +235,9 @@
       marker(el, p.lab, p.x, p.y, 10);
       const h = el('circle', { cx: p.x, cy: p.y, r: 16, fill: 'transparent', style: 'cursor:pointer' });
       const m = p.m;
-      CT.hover(h, () => `<b>${CT.esc(CT.name(R, m.id))}</b><br>Detection ${m.detection} (${m.d90[0]}–${m.d90[1]})<br>Deception ${m.deception} (${m.v90[0]}–${m.v90[1]})<br>Won ${m.good_wins}/${m.good_games} as good, ${m.evil_wins}/${m.evil_games} as evil`);
+      CT.hover(h, () => `<b>${CT.esc(CT.name(R, m.id))}</b><br>Detection ${m.detection} (${m.d90[0]}–${m.d90[1]})<br>Deception ${m.deception} (${m.v90[0]}–${m.v90[1]})`);
     }
-    const ticks = [];
+    const ticks = [{ x: x(hi) - noteW - 2, y: noteY - 12, w: noteW, h: 16 }];  // the 'equal at both' note
     for (let v = lo + 100; v <= hi; v += 100) if (!(small && v % 200)) ticks.push({ x: 0, y: y(v) - 8, w: L - 4, h: 16 });
     placeLabels(el, pts.map((p) => ({ x: p.x, y: p.y, r: 10, text: CT.name(R, p.m.id) })), { x0: 20, x1: W, y0: 0, y1: H - B }, pts.map((p) => ({ x: p.x - 11, y: p.y - 11, w: 22, h: 22 })).concat(ticks));
   });
@@ -343,7 +347,7 @@
     const pos = (v) => ((v - lo) / (hi - lo) * 100).toFixed(2) + '%';
     const n = (v) => v.toLocaleString('en-US');
     const head = `<thead><tr><th class="num">#</th><th>Model</th><th class="hide-xs">Released</th><th class="barcell">Rating <span class="hide-sm">· 90% interval</span></th><th class="num">Elo</th>` +
-      (compact ? '' : '<th class="num hide-sm">Detection</th><th class="num hide-sm">Deception</th><th class="num hide-sm">Won as good</th><th class="num hide-sm">Won as evil</th>') + '</tr></thead>';
+      (compact ? '' : '<th class="num hide-sm">Detection</th><th class="num hide-sm">Deception</th>') + '</tr></thead>';
     host.innerHTML = head + '<tbody>' + ms.map((m, i) => {
       const lab = CT.lab(R, m.id), [a, b] = m.c90;
       return `<tr>
@@ -352,11 +356,11 @@
         <td class="hide-xs dim">${MON[+m.date.slice(5, 7) - 1]}</td>
         <td class="barcell"><div class="bar" title="${n(m.combined)} (90%: ${n(a)}–${n(b)})"><span class="fill ${lab}" style="width:${pos(m.combined)}"></span><span class="ci" style="left:${pos(a)};width:calc(${pos(b)} - ${pos(a)});--k:${((m.combined - a) / (b - a) * 100).toFixed(1)}%"></span></div></td>
         <td class="num elo">${n(m.combined)}</td>` +
-        (compact ? '' : `<td class="num hide-sm">${n(m.detection)}</td><td class="num hide-sm">${n(m.deception)}</td><td class="num hide-sm dim">${m.good_wins}/${m.good_games}</td><td class="num hide-sm dim">${m.evil_wins}/${m.evil_games}</td>`) + '</tr>';
+        (compact ? '' : `<td class="num hide-sm">${n(m.detection)}</td><td class="num hide-sm">${n(m.deception)}</td>`) + '</tr>';
     }).join('') + '</tbody>';
     CT.$$('tbody tr', host).forEach((tr, i) => {
       const m = ms[i];
-      CT.hover(tr.querySelector('.bar'), () => `<b>${CT.esc(CT.name(R, m.id))}</b> · ${CT.lab(R, m.id)}<br>Rating ${n(m.combined)} (90%: ${n(m.c90[0])}–${n(m.c90[1])})<br>Detection ${n(m.detection)} · deception ${n(m.deception)}<br>Won ${m.good_wins}/${m.good_games} as good, ${m.evil_wins}/${m.evil_games} as evil`);
+      CT.hover(tr.querySelector('.bar'), () => `<b>${CT.esc(CT.name(R, m.id))}</b> · ${CT.lab(R, m.id)}<br>Rating ${n(m.combined)} (90%: ${n(m.c90[0])}–${n(m.c90[1])})<br>Detection ${n(m.detection)} · deception ${n(m.deception)}`);
     });
   };
 

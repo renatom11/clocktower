@@ -16,6 +16,7 @@ from pathlib import Path
 from unittest import mock
 
 import clocktower.web as web
+from clocktower.check_play import PlayCheck
 from clocktower.llm import BudgetExceeded
 from clocktower.state import Grimoire
 from clocktower.web import Hub, PlayLedger, RateLimited, Settings, Table, assign, clean, evil_seats, redact, run_game
@@ -157,6 +158,123 @@ class GameTest(unittest.TestCase):
             self.assertEqual(len(final['players']), 10)
 
 
+class PaceTest(unittest.TestCase):
+    """What keeps a table with people at it moving: the AI seats' effort, no belief probes, and a page that
+    can say how many players the table is waiting on."""
+
+    def test_effort_default_choice_and_what_the_engine_gets(self):
+        self.assertEqual(Settings().effort, 'low')
+        self.assertEqual(Settings.from_env({}).effort, 'low')
+        self.assertEqual(Settings.from_env({'PLAY_EFFORT': 'Medium'}).effort, 'medium')
+        self.assertEqual(Settings.from_env({'PLAY_EFFORT': 'nonsense'}).effort, 'low')
+        seen = []
+        with tempfile.TemporaryDirectory() as d:
+            a_ = args(d)
+            a_.effort = None  # `python -m clocktower play` with no --effort
+            h = Hub(a_, Settings(data_dir=Path(d)), runner=lambda table, cfg: seen.append(cfg) or {})
+            t = h.create('x')
+            a, b = t.join('Ann', 'good'), t.join('Bo', 'good')
+            self.assertEqual(t.config['effort'], 'low')
+            self.assertEqual(t.lobby(a)['efforts'], ['low', 'medium', 'high'])
+            with self.assertRaises(PermissionError):
+                t.set_config(b, {'effort': 'high'})
+            with self.assertRaisesRegex(ValueError, 'thinking'):
+                t.set_config(a, {'effort': 'max'})
+            t.set_config(a, {'effort': 'medium'})
+            t.start(a)
+            self.assertTrue(wait(lambda: t.status == 'over'))
+            self.assertEqual((seen[0]['effort'], seen[0]['probes']), ('medium', False))
+            # a table saved before hosts could choose gets the server's default when it is loaded again
+            data = t.snapshot()
+            del data['config']['effort']
+            self.assertEqual(Table.from_snapshot(a_, data, h).config['effort'], 'low')
+        self.assertEqual(Table(args()).config['effort'], 'high')  # an explicit --effort wins over the setting
+
+    def test_the_engine_is_given_the_tables_effort(self):
+        with tempfile.TemporaryDirectory() as d, mock.patch('clocktower.cli.play_one') as play_one:
+            async def fake(a_, seed, out, env, humans=None, serve=None):
+                return vars(a_)
+            play_one.side_effect = fake
+            a_ = args(d)
+            a_.effort = None
+            t = Table(a_)
+            got = run_game(t, {**t.config, 'effort': 'low', 'seed': 1, 'out': str(Path(d) / 'g'), 'probes': False})
+            self.assertEqual((got['effort'], got['probes'], got['waves'], got['max_output']), ('low', False, 3, 8000))
+
+    def test_probes_are_off_unless_asked_for(self):
+        self.assertFalse(Settings().probes)
+        self.assertFalse(Settings.from_env({}).probes)
+        self.assertTrue(Settings.from_env({'PLAY_PROBES': '1'}).probes)
+        self.assertFalse(Settings.from_env({'PLAY_PROBES': '0'}).probes)
+
+    def test_only_play_changes_the_cli_default_effort(self):
+        """The benchmark commands keep --effort high; only `play` leaves it to the play server."""
+        from clocktower import cli
+        got = {}
+        with mock.patch('clocktower.web.main', side_effect=lambda a_: got.update(play=a_.effort)), \
+                mock.patch.object(cli, 'run_batch', new=lambda a_: got.update(run=a_.effort)), \
+                mock.patch.object(cli.asyncio, 'run', new=lambda x: None):
+            cli.main(['play'])
+            cli.main(['run', '--model', 'random'])
+            cli.main(['play', '--effort', 'high'])
+        self.assertEqual(got['run'], 'high')
+        self.assertEqual(got['play'], 'high')
+        with mock.patch('clocktower.web.main', side_effect=lambda a_: got.update(play=a_.effort)):
+            cli.main(['play'])
+        self.assertIsNone(got['play'])
+
+    def test_progress_counts_who_the_table_waits_on(self):
+        """While a seat's turn is pending the state says how many seats are being waited on and how many
+        have gone this round: counts only, nothing at night, and nothing new arrives until the seat acts."""
+        with tempfile.TemporaryDirectory() as d:
+            t = Table(args(d))
+            a, b = t.join('Ann', 'good', t.host_key), t.join('Bo', 'good')
+            t.start(a)
+            seen, kinds, end = {a: 0, b: 0}, set(), time.time() + 60
+            held = None  # (events seen by Ann, when) while Ann sits on a town-square turn
+            while t.status == 'playing' and time.time() < end and not {'beat', 'nominate', 'vote'} <= kinds:
+                for tok in (a, b):
+                    s = t.state(tok, seen[tok])
+                    if not s.get('seated'):
+                        continue
+                    seen[tok] = s['next']
+                    p, g = s['pending'], s['progress']
+                    if g:
+                        self.assertEqual(set(g), {'kind', 'waiting', 'you', 'done', 'of', 'groups'})
+                        self.assertTrue(all(isinstance(g[k], (int, bool)) for k in ('waiting', 'you', 'done', 'of', 'groups')), g)
+                        self.assertLessEqual(g['done'] + g['waiting'], g['of'])
+                    if not p:
+                        self.assertFalse(g and g['you'])
+                        continue
+                    if p['kind'] in ('night', 'ravenkeeper'):
+                        self.assertIsNone(g)  # how many players are awake would give characters away
+                    else:
+                        self.assertEqual((g['kind'], g['you']), (p['kind'], True), g)
+                        self.assertGreaterEqual(g['waiting'], 1)
+                        if p['kind'] in ('beat', 'comment'):
+                            self.assertEqual((g['of'], g['groups']), (10, True))
+                        kinds.add(p['kind'])
+                    if tok == a and p['kind'] == 'beat' and p['mode'] == 'public' and held is None:
+                        held = (s['next'], time.time())
+                        continue
+                    if tok == a and held and time.time() - held[1] < 0.5:
+                        self.assertEqual(s['next'], held[0], 'something arrived while the table waited on Ann')
+                        continue
+                    act = ({'vote': False} if p['kind'] == 'vote' else
+                           {'targets': p['options'][:p['n_targets']]} if p['n_targets'] else {'say': 'hello'})
+                    try:
+                        t.act(tok, {'turn': p['turn'], 'action': act})
+                    except ValueError:
+                        pass
+                time.sleep(0.01)
+            self.assertTrue({'beat', 'nominate', 'vote'} <= kinds, kinds)
+            self.assertIsNotNone(held)
+            self.assertNotIn('Ann', json.dumps(t.state(a, 0)['progress']))
+            t.end(a)
+            self.assertTrue(wait(lambda: t.status == 'over', 30))
+            self.assertIsNone(t.state(a, 0)['progress'])
+
+
 class StallTest(unittest.TestCase):
     def test_absent_player_and_host_end(self):
         """A player whose page never checks in passes (no stall); the host can end the game early."""
@@ -192,7 +310,12 @@ class PersistenceTest(unittest.TestCase):
     def test_game_survives_a_restart(self):
         """Tables, people and the game come back after a restart; the game continues from its last dusk
         and the same links still work."""
-        with tempfile.TemporaryDirectory() as d:
+        # Human seat assignment has its own unseeded RNG. Fix the seats so this practice game
+        # reaches a winner within the day limit, independent of the machine running the test.
+        def fixed_seats(people, players, rng):
+            return assign(people, players, random.Random(0))
+
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(web, 'assign', side_effect=fixed_seats):
             h1 = hub(d)
             t = h1.create('1.2.3.4')
             a, b = t.join('Ann', 'good'), t.join('Bo', 'any')
@@ -237,6 +360,7 @@ class PersistenceTest(unittest.TestCase):
             t3 = h3.get(t.id)
             s = t3.state(a, 0)
             self.assertTrue(s['over'] and s['seated'])
+            self.assertTrue(t3.lobby(a)['me']['seated'])
             self.assertEqual({x['player'] for x in s['reveal']['seats'] if x['player']}, {'Ann', 'Bo'})
             self.assertGreater(len(s['events']), 50)
             self.assertIn('Night 1', t3.transcript(b))
@@ -258,6 +382,41 @@ class PersistenceTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 t2.resume(a)  # no key yet
             self.assertEqual(t2.keys, {})
+
+    def test_ending_restored_own_key_game_returns_to_lobby(self):
+        """Lobby and state must agree, including records ended before this fix was deployed."""
+        for legacy_ended in (False, True):
+            with self.subTest(legacy_ended=legacy_ended), tempfile.TemporaryDirectory() as d:
+                h1 = hub(d)
+                t = h1.create()
+                token = t.join('Host', 'good')
+                t.people[token]['seat'] = 'Alex'
+                t.seat_map, t.dealt = {'Alex': token}, {token}
+                t.status, t.paid_by = ('over' if legacy_ended else 'playing'), 'player'
+                t.save()
+                h1.store.db.close()
+
+                h2 = hub(d).restore()
+                t2 = h2.get(t.id)
+                if not legacy_ended:
+                    self.assertEqual(t2.status, 'paused')
+                    self.assertTrue(t2.lobby(token)['me']['in_game'])
+                    t2.end(token)
+                    self.assertNotIn('API key again', t2.error)
+                self.assertEqual(t2.status, 'over')
+                self.assertFalse(t2.lobby(token)['me']['seated'])
+                self.assertFalse(t2.state(token, 0)['seated'])
+                h2.store.db.close()
+
+                h3 = hub(d).restore()
+                t3 = h3.get(t.id)
+                self.assertFalse(t3.lobby(token)['me']['seated'])
+                self.assertFalse(t3.state(token, 0)['seated'])
+                with mock.patch.object(Table, 'launch'):
+                    t3.set_config(token, {'good_model': 'random', 'evil_model': 'random'})
+                    t3.start(token)
+                self.assertEqual(t3.status, 'playing')
+                h3.store.db.close()
 
 
 class SpendTest(unittest.TestCase):
@@ -390,15 +549,39 @@ class ReadsTest(unittest.TestCase):
 class LimitsTest(unittest.TestCase):
     def test_table_creation_rate_limit(self):
         with tempfile.TemporaryDirectory() as d:
-            h = hub(d, tables_per_hour=3, max_tables=5)
+            h = hub(d, tables_per_hour=3)
             for _ in range(3):
                 h.create('9.9.9.9')
             with self.assertRaises(RateLimited):
                 h.create('9.9.9.9')
             h.create('8.8.8.8')
             h.create('7.7.7.7')
-            with self.assertRaisesRegex(ValueError, 'full'):
-                h.create('6.6.6.6')
+            h.create('6.6.6.6')
+
+    def test_finished_tables_do_not_consume_game_capacity_after_restart(self):
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(Table, 'launch'):
+            h = hub(d, max_games=1)
+            # Fill the old 300-table limit with retained game history.
+            for i in range(300):
+                archived = h.create(f'old-{i}')
+                archived.status, archived.finished = 'over', time.time()
+                archived.save()
+            h.store.db.close()
+
+            h = hub(d, max_games=1).restore()
+            self.addCleanup(h.store.db.close)
+            self.assertEqual(len(h.tables), 300)
+            self.assertEqual(h.running(), [])
+            first, second, paused = (h.create(ip) for ip in ('first', 'second', 'paused'))
+            paused.status = 'paused'
+            a, b = first.join('A', 'good'), second.join('B', 'good')
+            first.start(a)  # saved games, lobbies and paused games consume no running-game slots
+            self.assertEqual(h.running(), [first])
+            with self.assertRaisesRegex(ValueError, 'game slots'):
+                second.start(b)
+            first.status = 'over'
+            second.start(b)  # finishing a game immediately frees its slot
+            self.assertEqual(h.running(), [second])
 
     def test_bucket(self):
         b = web.Bucket(rate=1, burst=3)
@@ -460,6 +643,18 @@ class HTTPTest(unittest.TestCase):
                 return r.status, dict(r.headers), r.read()
         except urllib.error.HTTPError as e:
             return e.code, dict(e.headers), e.read()
+
+    def test_hourly_check_starts_and_ends_a_real_practice_game(self):
+        check = PlayCheck(self.base, poll_interval=0.1)
+        with mock.patch.object(web, 'assign', side_effect=lambda people, players, rng: assign(people, players, random.Random(0))):
+            check.run()
+        table = self.hub.get(check.table)
+        self.assertEqual(table.status, 'over')
+        self.assertEqual(table.ended, 'host')
+        self.assertIsNone(table.paid_by)
+        self.assertEqual((table.config['good_model'], table.config['evil_model']), ('random', 'random'))
+        self.assertTrue(table.state(check.token, 0)['seated'])
+        self.assertNotIn(table, self.hub.running())
 
     def test_flow(self):
         code, _, body = self.call('/healthz')

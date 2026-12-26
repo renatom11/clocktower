@@ -17,7 +17,7 @@ git diff --stat upstream/main              # every file it changes
 git log --oneline HEAD..upstream/main      # new upstream work to bring in
 ```
 
-Forked at `9fa9773` (2026-11-05). Last compared: 2026-11-06, upstream unchanged since the fork.
+Forked at `9fa9773` (2026-11-05). Last compared: 2026-12-26, upstream merged up to `1bc28fb` (2026-12-22, 89 commits).
 
 ## Rules for every change (from the original's CONTRIBUTING.md)
 

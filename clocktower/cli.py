@@ -332,6 +332,7 @@ def main(argv=None):
                        ('smoke', 'random-bot games of a script at every size, with no crash (clocktower/smoke.py)'),
                        ('fuzz', 'random scripts from every built character, invariants checked (clocktower/fuzz.py)')):
         sub.add_parser(name, help=text)  # dispatched above, before parsing
+    sub.add_parser('gemini-models', help='list the Gemini models your GEMINI_API_KEY can call')
     fp = sub.add_parser('fetch', help='download game logs from the Hugging Face dataset (e.g. v9/e1-*)')
     fp.add_argument('patterns', nargs='+')
     rv = sub.add_parser('replay', help='re-read a game from one seat, the public view or omniscient')
@@ -402,8 +403,15 @@ def main(argv=None):
         if name == 'play':
             p.add_argument('--port', type=int, default=int(os.environ.get('PORT', 8765)))
             p.add_argument('--host', default='0.0.0.0', help='address to listen on (127.0.0.1: this computer only)')
-            p.set_defaults(budget=100.0)  # for play: spend allowed this session, on top of the ledger
+            # for play: spend allowed this session, on top of the ledger; and no effort unless one is given,
+            # so a table's AI seats use the play server's own default (web.Settings.effort; PLAY_EFFORT)
+            p.set_defaults(budget=100.0, effort=None)
     args = ap.parse_args(argv)
+    if args.command == 'gemini-models':
+        from .llm import list_gemini_models
+        for name, display, inp, out in list_gemini_models():
+            print(f'{name:40} {display:32} in {inp}  out {out}')
+        return
     if args.command == 'report':
         from .report import main as report
         report(args.paths)

@@ -20,7 +20,7 @@ the dataset are sections of About (`about.html#run-your-own`, `#data`); `run.htm
 
 ## Build
 
-The game logs must be on disk (`python -m clocktower fetch v16/f2-* v17/f3* v17/f4-* v17/f5-* v17/b1-* v17/b2-*`, or
+The game logs must be on disk (`python -m clocktower fetch v16/f2-* v17/f3* v17/f4-* v17/f5-* v17/f6* v17/f7* v17/g1[b-z]-* v17/f8* v17/f9* v17/b1-* v17/b2-*`, or
 point `--games` at a checkout that has them):
 
 ```sh
@@ -28,7 +28,12 @@ python -m clocktower.export --games games --media media/explainer-three-tricks/e
 python -m http.server -d site/dist 8000        # preview at http://localhost:8000
 ```
 
-- About 30 s; writes `site/dist/` (~67 MB with the 8 MB explainer video; ~58 MB of it is 538 gzipped games).
+For local development, `python -m clocktower.export --serve` does both in one step: it builds, then serves the site
+on `127.0.0.1:8000` (`--port` changes it) with Play pointed at a local table on <http://localhost:8765> (start that
+separately with `python -m clocktower play`). Re-run it after editing `site/src/`. Do not deploy a `--serve` build.
+Without downloaded game logs, the leaderboard works and Games and Highlights are empty.
+
+- About 30 s; writes `site/dist/` (~125 MB with the 8 MB explainer video; ~115 MB of it is 1,204 gzipped games).
 - `--media` is optional: without it the video plays from the Hugging Face dataset (`explainerFallback`).
 - `--pages-only` re-renders pages and assets over an existing build in a second (for design work).
 - `--limit 20` builds a quick site with the highlight games plus 20 others.
@@ -64,6 +69,11 @@ marked "not rated" (one is a highlight), and the mixed-team batches b1 and b2.
 public; the site itself then shrinks to ~9 MB.
 
 ## Deploy
+
+Production deployment runs through GitHub Actions on pushes to `main`, after tests pass. It builds this site
+with `python -m clocktower.site_build` and uploads it to Cloudflare Pages; a separate job handles the Fly play
+server. See [CI/CD setup, credentials and manual reruns](../docs/deployment.md). The GitHub Pages workflow below
+is an optional example for a different hosting destination, not the production workflow.
 
 Both hosts serve `site/dist/` as is. Pages use relative links, so they also work from a sub-path.
 
