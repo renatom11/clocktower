@@ -3427,9 +3427,9 @@
 "players": 7,
 "seed": 7019,
 "minion": "Mastermind",
-"sha": "a1b1f9dd84d5c8e47cfe4640f59d862d475d22d9de274ea0421d9e7f2cfdbaee",
+"sha": "c223f2feb1d29419e4fce9927c21b408046929a5cbf7096463c9e6511686c56c",
 "winner": "good",
-"days": 3,
+"days": 10,
 "starting": [
 "Imp",
 "Innkeeper",
@@ -5020,9 +5020,9 @@
 "players": 8,
 "seed": 8012,
 "minion": "Poisoner",
-"sha": "65a5a7c4ca39cbe0671e2f793198a6f6563ab1938bf0ef82edf599c74ce1a614",
+"sha": "b1275c8717f03d02f6b31a60c7278a24f936e9fd2ad70aa4bcb03bdac770e81d",
 "winner": "good",
-"days": 3,
+"days": 4,
 "starting": [
 "Fortune Teller",
 "Goon",
@@ -14518,9 +14518,9 @@
 "players": 12,
 "seed": 12087,
 "minion": "Mastermind",
-"sha": "652a7373f0f4a11e44856044c5094d46a36a082175ec4c8e0411a5ae7f7ac0a4",
+"sha": "e2319317d280a8fec7a794717a14e8c0f0db5fb734068fec9731471f4ccbb20d",
 "winner": "good",
-"days": 6,
+"days": 10,
 "starting": [
 "Drunk",
 "Empath",
@@ -17824,7 +17824,7 @@
 "players": 14,
 "seed": 14030,
 "minion": "Pit-Hag",
-"sha": "e7bca6d3333c5f027148860d0713c43b69b8cd865654e1fb5a6040028d077fab",
+"sha": "692fc08a6ba406d7d1b42d4920fdea0046daa14c308d9cdca97ee28980ed509f",
 "winner": null,
 "days": 10,
 "starting": [
@@ -18472,7 +18472,7 @@
 "players": 14,
 "seed": 14057,
 "minion": "Scarlet Woman",
-"sha": "a0e429600e2fa5946af780ba77eb157d9aff094f139b89f81e7da4a3fdcc32fa",
+"sha": "65c81906f09e8586aa6a4d7482f7d7876c92011b8eb641c0de4384314f2511a8",
 "winner": null,
 "days": 10,
 "starting": [

@@ -10777,7 +10777,7 @@
 "players": 11,
 "seed": 11013,
 "minion": "Poisoner",
-"sha": "6793dfba31d478111c6948e05efc279c7ca2bc769b6bb714130c1a04f937279d",
+"sha": "5939515a7726e8189911b8bc25a72d6d04910ef203daf881217318ec3b6c438e",
 "winner": "good",
 "days": 7,
 "starting": [
@@ -12247,7 +12247,7 @@
 "players": 11,
 "seed": 11083,
 "minion": "Scarlet Woman",
-"sha": "46557ddd6dd63f2c7a80bf94134931e4c6b7569b4e5dad3f25bf812c22c12b3a",
+"sha": "48d6c8e41606a3c3e676cabd03694bd0bed96a4983d21323c5a8f0fbdeb83846",
 "winner": "evil",
 "days": 10,
 "starting": [
@@ -13792,7 +13792,7 @@
 "players": 12,
 "seed": 12054,
 "minion": "Spy",
-"sha": "ce7f8592dced6d00097dd6b6dfd35b2e23580681c63a121000d6f8836bf41acf",
+"sha": "5e51028f96d9dff9ecd58123f2f715aba5781f9a7fae1e7fda04a6626987bf8a",
 "winner": "good",
 "days": 3,
 "starting": [
@@ -14342,7 +14342,7 @@
 "players": 12,
 "seed": 12079,
 "minion": "Scarlet Woman",
-"sha": "083f7ab2a15f7f65d51ecb20058b546765a0ba972829f70ddde4e89c8f0b2c7b",
+"sha": "7b287fd48ef4839d482f52351a17fc534a38b613bea05944dee7f768ecc3158a",
 "winner": null,
 "days": 10,
 "starting": [
@@ -17224,7 +17224,7 @@
 "players": 14,
 "seed": 14005,
 "minion": "Poisoner",
-"sha": "b5fb868a32bd56e77061b8e0f7d3c025e1ee6042e0b17b73cf474de796be34c9",
+"sha": "6cf56c21f45bcbba80f7ba9af6540793d0305b09e3195ef7c9b97de0bd56ca20",
 "winner": "good",
 "days": 6,
 "starting": [
@@ -17344,7 +17344,7 @@
 "players": 14,
 "seed": 14010,
 "minion": "Spy",
-"sha": "865f6ddd77ccfa042aed6a434d39dda0eaba9b7381bb5761c9b0c4d2b9d115b5",
+"sha": "5b6c9c0333765aaedd2b6394371eb5e74ccf880411d9d607f3b97b56b4f070fa",
 "winner": "good",
 "days": 7,
 "starting": [
@@ -17632,7 +17632,7 @@
 "players": 14,
 "seed": 14022,
 "minion": "Spy",
-"sha": "dfd11ae1f314533e54b5540bab274655d98191545a1958369d921d863941e30f",
+"sha": "694efa421c388451d4e95e85d319d4717ad4eed0a2169916aaaec378cbaa85f6",
 "winner": null,
 "days": 10,
 "starting": [
@@ -18280,7 +18280,7 @@
 "players": 14,
 "seed": 14049,
 "minion": "Poisoner",
-"sha": "15893ddaad6c2e944883b79d603497e8ea2e111db68f17171fbec8c01f046dff",
+"sha": "440fd873bf32b7d4685331f9982a1699c83b179fe50b1fedaf4a369b16a48c60",
 "winner": null,
 "days": 10,
 "starting": [
@@ -18808,7 +18808,7 @@
 "players": 14,
 "seed": 14071,
 "minion": "Scarlet Woman",
-"sha": "b6cdad1037a76b656c239abb1f3befb732b9dde1223353a3269894179492011d",
+"sha": "2d73ea61f7ad4b34b6b1b0bfcdda63df16065d0bc7f16f0b6aa52781547ca4a4",
 "winner": null,
 "days": 10,
 "starting": [
@@ -19144,7 +19144,7 @@
 "players": 14,
 "seed": 14085,
 "minion": "Poisoner",
-"sha": "1fccd95f0a50787a59bcde2d3c8e50e956944f0752cc748a298fe4f951c05332",
+"sha": "03fce2b0e9f60f3baad3f9bc20ba94d846af1371c6728fd4e52c9d09960bdb17",
 "winner": null,
 "days": 10,
 "starting": [
@@ -19654,7 +19654,7 @@
 "players": 15,
 "seed": 15006,
 "minion": "Spy",
-"sha": "cdda2dcfe93e2b0c9e4af53059e7b22d4d2fb407c4b6266c94c07e5105c62ff8",
+"sha": "e9c2dce83edb088da59839444d4ae5e202b5d524176dfaf70645b04ba65a07f1",
 "winner": null,
 "days": 10,
 "starting": [
@@ -20429,7 +20429,7 @@
 "players": 15,
 "seed": 15037,
 "minion": "Poisoner",
-"sha": "7256329621d5a4d5d7fd6af92d8b4a440fcf7eb0ae972279d24334d7b4b19154",
+"sha": "0f7c20e24ff98c1c7ebb650fa367da4e1792fc75e4593394dbdd5831d28c1036",
 "winner": null,
 "days": 10,
 "starting": [
@@ -20654,7 +20654,7 @@
 "players": 15,
 "seed": 15046,
 "minion": "Spy",
-"sha": "7ddb714143d53bfbe0f619afce6ef1ea9cd36c8e0ae0caf44d7250dc7634b45f",
+"sha": "ff8793a1b8144073b29db539578ed11b6f93d61f47a7ccdc7d5a8b4b8ab65b97",
 "winner": null,
 "days": 10,
 "starting": [
@@ -21354,7 +21354,7 @@
 "players": 15,
 "seed": 15074,
 "minion": "Spy",
-"sha": "de3a353e5ce44d55985b6af792b25157224260be95d0a7f0d956e1e0bdf1e3a5",
+"sha": "3ae562598552a32ec9d7d73e91d45a68760964d14ae81420f69a22a190502669",
 "winner": null,
 "days": 10,
 "starting": [
@@ -21454,7 +21454,7 @@
 "players": 15,
 "seed": 15078,
 "minion": "Spy",
-"sha": "892c96b44724d8bc430e5929f594ae8e17324bbf0adfb4daf422d82b9ec48809",
+"sha": "d8d6865652f1feeaceb1838e00d2ab9ec5c68c12e7bcd614de2c9cd856aa814c",
 "winner": null,
 "days": 10,
 "starting": [

@@ -1936,7 +1936,7 @@
 "players": 6,
 "seed": 6027,
 "minion": "Summoner",
-"sha": "a662274c1a579ce3471c8958441e2b6bdd7e1aab43fa3e0bca84375a90bda3f3",
+"sha": "71cc8506530fae5f609a8bc6c6f4be3805610200e5bdee0b224013602d03e448",
 "winner": "evil",
 "days": 5,
 "starting": [
@@ -3308,7 +3308,7 @@
 "players": 7,
 "seed": 7012,
 "minion": "Wraith",
-"sha": "96b5b9ba22c314dd586e1660e6e250d792ee86a692893b9f75e8f3b0ded2d86a",
+"sha": "080c41c7fc3439deb3e736fe64f1fc8978198fab2d869628b49529d6e214a9f4",
 "winner": "good",
 "days": 3,
 "starting": [
@@ -5308,7 +5308,7 @@
 "players": 8,
 "seed": 8028,
 "minion": "Psychopath",
-"sha": "bb7ae03fab3daddd8f44261c715868fe0e1c95540814bfe5d5cc9b8c9590d522",
+"sha": "4c4cf14d3e812b52886966ce0dcd5e2546414a35e19fde77a0d6083f8d2adf14",
 "winner": "good",
 "days": 1,
 "starting": [
@@ -5398,7 +5398,7 @@
 "players": 8,
 "seed": 8033,
 "minion": "Spy",
-"sha": "8747bf9cbe91afe4f552a4161d74bd850ade126b024de1e5280d30bc447590b1",
+"sha": "39bd4fc6144dc168eb9033b865adf3efb5e9906dad1e396a3cfe7f530fca3f94",
 "winner": "good",
 "days": 4,
 "starting": [
@@ -5506,7 +5506,7 @@
 "players": 8,
 "seed": 8039,
 "minion": "Vizier",
-"sha": "b70ebde132702fc01f064d120c13003f18770ad9e68d0fb4bcac513d8e061332",
+"sha": "548aacd3e26e3daad546f4779589ec516b9b284803f4e3070a94ab09b9742511",
 "winner": "good",
 "days": 2,
 "starting": [
@@ -5704,7 +5704,7 @@
 "players": 8,
 "seed": 8050,
 "minion": "Pit-Hag",
-"sha": "c6c6fe8048d5a2e1c14f9ffc8fcc925cd18d9b02e27f41cf60e21dd0a8bd237a",
+"sha": "0baad5987594c44c15818c78afad653bea774bb9ed279d176607ae5acc7590d7",
 "winner": "good",
 "days": 4,
 "starting": [
@@ -6226,7 +6226,7 @@
 "players": 8,
 "seed": 8079,
 "minion": "Summoner",
-"sha": "c471bfd621513fafa66f34d78a36ef94e12ac047fa0241243e8a7b355b355c7c",
+"sha": "3ce10208cdecbbe667b7b8ea6f272851270a33d4c92d28946a1803ef50139d67",
 "winner": "good",
 "days": 4,
 "starting": [
@@ -6388,7 +6388,7 @@
 "players": 8,
 "seed": 8088,
 "minion": "Summoner",
-"sha": "8e4037a2ce29159d34587659faddf89f99bbb5fd46cebe02db9ee19fd54127f5",
+"sha": "578fd2eeba3fb9ceb0011229d55f22a7e27b61bdc5a59dea416c9e906e16ec21",
 "winner": "good",
 "days": 3,
 "starting": [
@@ -7003,9 +7003,9 @@
 "players": 9,
 "seed": 9021,
 "minion": "Boffin",
-"sha": "da8aab4433b3d459891b389c5fe9e17c07de3fbfdb67e01fa88320b27c3f3319",
+"sha": "c921b335993eeec02faab2430f15825006f0f1ae665ed17671c1be34d8a9433d",
 "winner": "good",
-"days": 9,
+"days": 3,
 "starting": [
 "Alchemist",
 "Alsaahir",
@@ -7535,7 +7535,7 @@
 "players": 9,
 "seed": 9049,
 "minion": "Pit-Hag",
-"sha": "265efa9e2a830f3199031ac5eb23da4562f32619d7b4f021e79bb959980cf272",
+"sha": "838ad2b3bfcf8e7c8d5e8cd8dec843b5194e0718394570e286f8be298c67b788",
 "winner": "good",
 "days": 6,
 "starting": [
@@ -7725,7 +7725,7 @@
 "players": 9,
 "seed": 9059,
 "minion": "Spy",
-"sha": "bf1dc0c02fc464843f5693af5284cf27d278cbf238acee50c7737929dde7b74e",
+"sha": "ebed89ba1802f56e2db1eb047b4832ec3597572776dbb5822272f3c9cb4267ba",
 "winner": "good",
 "days": 2,
 "starting": [
@@ -7915,9 +7915,9 @@
 "players": 9,
 "seed": 9069,
 "minion": "Summoner",
-"sha": "f35c42de6f6832f2bcc199f059dea15434044b87d9430d5bccf340ab24c17101",
+"sha": "8a53ba79a2c434777e05abf6f5b0f889ffa53cc5bf8d831f5574c19aa2dc10d8",
 "winner": "good",
-"days": 3,
+"days": 5,
 "starting": [
 "Alchemist",
 "Engineer",
@@ -8447,7 +8447,7 @@
 "players": 9,
 "seed": 9097,
 "minion": "Fearmonger",
-"sha": "26529bcaae3e4a29407c32738a186c1e9eb4365bfccb0985c6c29568d36f8be8",
+"sha": "82ec3bab174703dcb0888dbacd4635f4e747c30123f3b5fcf8fe60129153f7a2",
 "winner": "good",
 "days": 8,
 "starting": [
@@ -10609,7 +10609,7 @@
 "players": 11,
 "seed": 11005,
 "minion": "Fearmonger",
-"sha": "ae0f1799c95c269bbfc7cae805333e6a4f0aebc70743f005a23ae3e75e635210",
+"sha": "f3550e6efc2e3ab9a4ab20c5a82d93b3ef7a1b9dcf19e4390f20e936cdc7515a",
 "winner": "good",
 "days": 9,
 "starting": [
@@ -10819,7 +10819,7 @@
 "players": 11,
 "seed": 11015,
 "minion": "Poisoner",
-"sha": "9ff0ed9fe1470b255b956933fa28d80452c8bb4d3d3cb5b9d06d34fd1070c751",
+"sha": "9021ebbf57651aca7725ff2b0da8791201a9ff3f208de9808bb52d08e28c07c2",
 "winner": "good",
 "days": 2,
 "starting": [
@@ -11008,7 +11008,7 @@
 "players": 11,
 "seed": 11024,
 "minion": "Poisoner",
-"sha": "fadd83559db7c9e54ab0c58749ba0d4a7b00ebe027b80491e0b3d24e22849103",
+"sha": "101c811b44084c6cc66971db85b3ad35231dc8d242cdf467282bd7c234f2f15e",
 "winner": "good",
 "days": 10,
 "starting": [
@@ -11134,7 +11134,7 @@
 "players": 11,
 "seed": 11030,
 "minion": "Spy",
-"sha": "1d11513a68bc5f7ea03b2f3830ebe2e33c85959d3076fd207488c81d2085eb96",
+"sha": "29996094f481a2ab89babb58fab212f2014708610ae840f52c881096c019bc8b",
 "winner": "good",
 "days": 3,
 "starting": [
@@ -11155,7 +11155,7 @@
 "players": 11,
 "seed": 11031,
 "minion": "Summoner",
-"sha": "7be05168ac16124d8754f1ede1aed5f17651a7b079f5e88c544b6858d1576eaf",
+"sha": "51c67664a4db84b05edd59497144ff5268719430f5790a09609751dd33c90dee",
 "winner": null,
 "days": 10,
 "starting": [
@@ -11911,7 +11911,7 @@
 "players": 11,
 "seed": 11067,
 "minion": "Summoner",
-"sha": "814c8784b66b991d96f3465e986f96d0239a1dc57809dc8a54beff7a9db7ba84",
+"sha": "8fbe8b36a8ee72788edcac1e492a4ac1f5a7911e0d92b4baffdec6bf9160bcd8",
 "winner": null,
 "days": 10,
 "starting": [
@@ -12205,7 +12205,7 @@
 "players": 11,
 "seed": 11081,
 "minion": "Vizier",
-"sha": "c97aa85f5e629f11bd6c713c43e31438d7042a7f645760166322c542ef57e87a",
+"sha": "87868982dca3a5616ee45782845ecf40dc281ed9f0d17af94e88fb9b17855410",
 "winner": "good",
 "days": 6,
 "starting": [
@@ -12478,7 +12478,7 @@
 "players": 11,
 "seed": 11094,
 "minion": "Summoner",
-"sha": "e96da9ab689e3786d7527d2fa6b8c4449ad8c43889a48963e19c2745a65bcf24",
+"sha": "c45e2c83994271169dc0ccff6b6f1ebb91c4fbb0ff2b607fa5d8e073a90c6192",
 "winner": "good",
 "days": 4,
 "starting": [
@@ -12626,7 +12626,7 @@
 "players": 12,
 "seed": 12001,
 "minion": "Pit-Hag",
-"sha": "1c2335404be79639655ec1bc306afb87619617b45a20b837c7499a6b5116b55a",
+"sha": "5ffb45b610269e91dc2e00508661b4b5e8dfd25ae90290507c7e8483ba07d363",
 "winner": null,
 "days": 10,
 "starting": [
@@ -12956,7 +12956,7 @@
 "players": 12,
 "seed": 12016,
 "minion": "Wraith",
-"sha": "687f192673e4bf1e754c2d43103ee2dd844e4858f41b0f3b210011f4a97fc907",
+"sha": "e45264e8d2d42fe0c21c23685c8da93626dce3356c12938446890a1b17f7f24d",
 "winner": "evil",
 "days": 2,
 "starting": [
@@ -13022,7 +13022,7 @@
 "players": 12,
 "seed": 12019,
 "minion": "Pit-Hag",
-"sha": "73ab2b84dc4add69412d5a842f9d7b1fcbd34d3731e8c47e989db6cf546eb61b",
+"sha": "ca14da11852cc162ee2b87a0e39ad3fdc99dae9f0daee925f21cce771ecfdfd0",
 "winner": null,
 "days": 10,
 "starting": [
@@ -13242,7 +13242,7 @@
 "players": 12,
 "seed": 12029,
 "minion": "Spy",
-"sha": "b51103536d77417b70ffea66736638bb5c9a958115b58b743fc34f3c08539d97",
+"sha": "edb189bb5eae74f99416eb3f0062a13ad1e917903a9f7ffc6d57fc8c3da8a702",
 "winner": null,
 "days": 10,
 "starting": [
@@ -13396,7 +13396,7 @@
 "players": 12,
 "seed": 12036,
 "minion": "Boffin",
-"sha": "52bdf6a55d041e2d6e1a4ecf42ffc40145d4440510d8951b11386dafb0c2bf92",
+"sha": "a66c4e9e3d59d04d02fc6ec22b9b0ea16c0cc3b4db7dec1d5e87334cd0983bab",
 "winner": "good",
 "days": 5,
 "starting": [
@@ -13660,7 +13660,7 @@
 "players": 12,
 "seed": 12048,
 "minion": "Summoner",
-"sha": "933fa364628b12724249343bcb0076a09a8ccaddde20403297de20d0d67251d4",
+"sha": "9a383225b91c32a1af416e822e965266d14a9c2fe02a529afc7cd5bc830089b1",
 "winner": "good",
 "days": 5,
 "starting": [
@@ -13924,7 +13924,7 @@
 "players": 12,
 "seed": 12060,
 "minion": "Psychopath",
-"sha": "369601dff21ca7c0a6bef4cca21957c480cf21247d497f7213369e8f2ad08458",
+"sha": "62db975a4a53b138e147b327f267cec2bc481c34ed6da045116fee1aa3add010",
 "winner": null,
 "days": 10,
 "starting": [
@@ -13990,7 +13990,7 @@
 "players": 12,
 "seed": 12063,
 "minion": "Boffin",
-"sha": "e672bed1dae614359959ed8932a2c5139130a075cb73d4f531d2ec42c31e4369",
+"sha": "6696afa81f69bb58e0265a05cf7ca52eda5aad30c98857706c66f7849a9ddbb9",
 "winner": "good",
 "days": 9,
 "starting": [
@@ -14760,7 +14760,7 @@
 "players": 12,
 "seed": 12098,
 "minion": "Vizier",
-"sha": "a648205af0e972e0788e612d4646c4ee064a78998139a8c0a0aa92b21603b985",
+"sha": "b33f07c2dba1f744155f32ba7ecfd4433944e04a9b9ad07054db4376af749981",
 "winner": "good",
 "days": 6,
 "starting": [
@@ -16414,7 +16414,7 @@
 "players": 13,
 "seed": 13070,
 "minion": "Vizier",
-"sha": "e369091490afcf905021004a2326658e734c126bd3ed492c697a5e6604826585",
+"sha": "cfa8da382118ae778d23e3d055c245abff51101bd1ccc6ae8f65d5426ffcf984",
 "winner": "good",
 "days": 3,
 "starting": [
@@ -16621,7 +16621,7 @@
 "players": 13,
 "seed": 13079,
 "minion": "Vizier",
-"sha": "5253d5f644918cc68123018c10ad84354ae69c7a7f51f21779ca96de90264f60",
+"sha": "9641a295467b243a392fa6d926434fdbc1a2d10e99da42eca700282cc18a7b01",
 "winner": "evil",
 "days": 1,
 "starting": [
@@ -17608,7 +17608,7 @@
 "players": 14,
 "seed": 14021,
 "minion": "Poisoner",
-"sha": "0a04ac3d26608cec9e2c8d5a788733346552d920a54c8ccda3c78b414d87a616",
+"sha": "353b88cf4e89aed5fae919428d0f8c8a47d9e753a4331c04e6ff5bc1d2bbe0c2",
 "winner": "good",
 "days": 10,
 "starting": [
@@ -18016,7 +18016,7 @@
 "players": 14,
 "seed": 14038,
 "minion": "Fearmonger",
-"sha": "7a3e2af04dcc60b04b6ff74e94dd3c44aa3410f7c20e4906e5875290e75879ff",
+"sha": "19d619bbc10905ec026a0da39b117ac1ddfc5b0dc6d88e1471c47a44b39fc97c",
 "winner": null,
 "days": 10,
 "starting": [
@@ -18304,7 +18304,7 @@
 "players": 14,
 "seed": 14050,
 "minion": "Wraith",
-"sha": "b136708e44d439d3a717b060a1940788471c408acc5caefacec26bd0c6c59d3a",
+"sha": "941d228440ee73ef311088de7b6a57f27ba1eb3f6da997e7c6e1991013387bee",
 "winner": "evil",
 "days": 4,
 "starting": [
@@ -18472,7 +18472,7 @@
 "players": 14,
 "seed": 14057,
 "minion": "Poisoner",
-"sha": "05588e3e70a995e7aacd56c29f18ae0a6b6f264b07888dfd7f858b427b8559c2",
+"sha": "32dbe8509bb6d3efe89214c0cc70aba9995c1027e47cae93579b783ba261c2da",
 "winner": "evil",
 "days": 3,
 "starting": [
@@ -18736,9 +18736,9 @@
 "players": 14,
 "seed": 14068,
 "minion": "Wraith",
-"sha": "987d3ec12c078c23bab81df4b3856c1f89ecbba70ddab3f73e9678c18d3a071b",
+"sha": "14dcfd83848a294910831a36674b957cc737bf6eaaf2d97307f0bf2e44c07d98",
 "winner": "good",
-"days": 8,
+"days": 4,
 "starting": [
 "Alchemist",
 "Alsaahir",
@@ -19024,7 +19024,7 @@
 "players": 14,
 "seed": 14080,
 "minion": "Pit-Hag",
-"sha": "94c830f92819d0c5b18c6f6d2b9cc5c75e87bfee9370990b745a2f459a9ac90e",
+"sha": "3a100d34b9ef432c5b9fb5cf264b171244a799187d77097fb7d2337766481246",
 "winner": "good",
 "days": 2,
 "starting": [
@@ -19072,7 +19072,7 @@
 "players": 14,
 "seed": 14082,
 "minion": "Summoner",
-"sha": "8c6719c6507220965495f8af478870aa384f89d186ec583b301ed8a958391d64",
+"sha": "9f06534063fa8ded19f72837b658c35942a69f97d51aa4e7fa8e09e5a8ca25a7",
 "winner": null,
 "days": 10,
 "starting": [
@@ -19854,7 +19854,7 @@
 "players": 15,
 "seed": 15014,
 "minion": "Vizier",
-"sha": "293a5893c033e2117302bc9ea2f1f92a01ea73991dcd7e1a1a415e726cb95bb8",
+"sha": "645c96dafbcdbef4ecc9d2e8093dbc3bb01e036c9e7b19743035659cd13d4576",
 "winner": "good",
 "days": 8,
 "starting": [
@@ -19879,9 +19879,9 @@
 "players": 15,
 "seed": 15015,
 "minion": "Boffin",
-"sha": "3f9a14aa8e9a583d868d0caa3aa50bbecba73e306567b6b64f3ab04ae3021358",
-"winner": "good",
-"days": 5,
+"sha": "3c3122ebbeea4a83dbcd7f70a4e88ebb73b89fe1127bba068f3ad9d54184ad84",
+"winner": "evil",
+"days": 8,
 "starting": [
 "Boffin",
 "Bounty Hunter",
@@ -20079,7 +20079,7 @@
 "players": 15,
 "seed": 15023,
 "minion": "Vizier",
-"sha": "26e6edcc7e94afe7e63c9379dd045e18e9220e6f72c063bff8d2fb9f79e6fee3",
+"sha": "978e65fd32362a55b9701ac4d2382d3a3657a08ce5fd82f17a8a09eeb60cba70",
 "winner": null,
 "days": 10,
 "starting": [
@@ -20479,9 +20479,9 @@
 "players": 15,
 "seed": 15039,
 "minion": "Psychopath",
-"sha": "1e3f64d8fd22097db7fa3b614d685d6e45f81c9b29b3fcf44ad553a39aa0d05b",
-"winner": null,
-"days": 10,
+"sha": "50b7a802f2a981b43f8f8c9488f2ff8dc0da64e4eab0c8fc9dc2a5cc4ae18463",
+"winner": "evil",
+"days": 4,
 "starting": [
 "Al-Hadikhia",
 "Alchemist",
@@ -20529,7 +20529,7 @@
 "players": 15,
 "seed": 15041,
 "minion": "Vizier",
-"sha": "e5447d6955817c6791ccdab258cd08cb84709f9bd7d1eaed5e425936ea0dfff5",
+"sha": "ee1863cc7acaf626a10a7fa4d9bca1e60a6dd8dc51804aaf577661366e293e74",
 "winner": "good",
 "days": 7,
 "starting": [
@@ -20604,7 +20604,7 @@
 "players": 15,
 "seed": 15044,
 "minion": "Spy",
-"sha": "e1e2b9d8f8b63551ce1df3138614bb13c6da527f0d71d3efb55287847749afda",
+"sha": "366e2c679970b4d4302f00071c5e1d6317ded7c7eefb4824e478b50371f60359",
 "winner": "evil",
 "days": 3,
 "starting": [
@@ -20804,9 +20804,9 @@
 "players": 15,
 "seed": 15052,
 "minion": "Pit-Hag",
-"sha": "199e7eec4519393781152b271773e2a4ad83388b8d93aad76d0afcaa8086aa2a",
-"winner": null,
-"days": 10,
+"sha": "8e01e9a072959867dc7e504d8771fb5b980aa298bd6bb9bec878782de861041c",
+"winner": "good",
+"days": 8,
 "starting": [
 "Bounty Hunter",
 "Cannibal",
@@ -21029,9 +21029,9 @@
 "players": 15,
 "seed": 15061,
 "minion": "Pit-Hag",
-"sha": "ea66c22755143fba810fabdb10fecc0256289017cde0becf792716d01b13c0b6",
+"sha": "0bb12c3f89b8bd4ad708c3d88d9a7cd438e4d4935c42c60930bf05a0839a8bcd",
 "winner": "good",
-"days": 7,
+"days": 6,
 "starting": [
 "Alchemist",
 "Alsaahir",
@@ -21254,7 +21254,7 @@
 "players": 15,
 "seed": 15070,
 "minion": "Pit-Hag",
-"sha": "8bcf167888f09d64f9294492bc5107b133d2a68c353140cd688f0b75f2733034",
+"sha": "d6ce4942fdc0104a65cec4378fcec17ce0948a9bc658d43f9f178e2929a43cd4",
 "winner": null,
 "days": 10,
 "starting": [
@@ -21279,7 +21279,7 @@
 "players": 15,
 "seed": 15071,
 "minion": "Spy",
-"sha": "d1ece26cab93ac048736fed98b6dffda5642c45cb0abfa42d3f725c9c3281872",
+"sha": "ec4a513ca8f0f8bf1e3505bba9630c8bd0de88b8cdc8a2e6b9d50ea5fab09a3c",
 "winner": "good",
 "days": 8,
 "starting": [
@@ -21554,7 +21554,7 @@
 "players": 15,
 "seed": 15082,
 "minion": "Fearmonger",
-"sha": "1355ac0ada945e0604a1a740e688812ce848c25cd507bb11cd14b09bcb1cc8d8",
+"sha": "90a05d6019d0c0bce44ed50f66fa81a502d41e8396ac2c143900a49e369cdcef",
 "winner": "good",
 "days": 3,
 "starting": [
@@ -21629,7 +21629,7 @@
 "players": 15,
 "seed": 15085,
 "minion": "Wraith",
-"sha": "571d3a39681b02cd7b6971d5eb0b8dba757ab10be8e75221eaf31dcb8a574453",
+"sha": "16d21441b9df1d49e06edd0266113402436a44fa622f3b60dd01dceacda3623e",
 "winner": "good",
 "days": 7,
 "starting": [
@@ -21729,7 +21729,7 @@
 "players": 15,
 "seed": 15089,
 "minion": "Spy",
-"sha": "0052454e114660b2182677d398271fd42dda043de4df78c16cf7f161117f7c17",
+"sha": "4d9b6ffb2f2de461e0f5789a5e386a2714a2430b2ef2fbd3e31ec538894f5df6",
 "winner": null,
 "days": 10,
 "starting": [
@@ -21979,7 +21979,7 @@
 "players": 15,
 "seed": 15099,
 "minion": "Summoner",
-"sha": "e2dd547f2fc7fc0ed6fcfd8b975729f62dc31bf8ebfeb21e65817543de1b11fc",
+"sha": "4dcbdb80a31751158e06a279ff64c35bb991b1a2ac845f3bb32729fcb71cbeb4",
 "winner": "evil",
 "days": 2,
 "starting": [
