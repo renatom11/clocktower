@@ -250,10 +250,20 @@ class EvilTwin(Minion):
             g.notes.setdefault('Twins', {}).pop(me.name, None)
 
     def introduce(self, game, me, when):
-        """Both twins learn each other: the twin learns the Evil Twin, the Evil Twin the twin's character."""
+        """Both twins learn each other: the twin learns the Evil Twin, the Evil Twin the twin's character. Not while the
+        Evil Twin has no ability (drunk, poisoned or dead): they learn it on the first night the Evil Twin is sober and
+        healthy (end_of_night), and until then the twins have not met (the owner's ruling, snv-rulings.md 15)."""
         g, twin = game.g, self.twin(game.g, me)
+        unmet = g.notes.get('Twins unmet', {})  # {Evil Twin: the twin they have yet to meet}
         if not twin:
             return
+        if not g.works(me, self.name):
+            if unmet.get(me.name) != twin.name:
+                g.notes['Twins unmet'] = {**unmet, me.name: twin.name}
+                g.reminders.append(f'{me.name} (Evil Twin) and {twin.name} are twins, but don\'t know each other until '
+                                   'the Evil Twin has their ability.')
+            return
+        unmet.pop(me.name, None)
         game.woken(me)
         game.inform(me, f'{when} — Evil Twin: your twin is {twin.name}, the {twin.character}. They know that you '
                         'are the Evil Twin.')
@@ -272,6 +282,15 @@ class EvilTwin(Minion):
         if et and night.first:
             self.introduce(game, et, f'Night {night.n}')
 
+    def end_of_night(self, game, me, night):
+        if me.name in game.g.notes.get('Twins unmet', ()):  # drunk or poisoned until now
+            self.introduce(game, me, f'Night {night.n}')
+
+    @staticmethod
+    def met(g, me):
+        """Whether the twins were told of each other: until then their wins and losses do not apply."""
+        return me.name not in g.notes.get('Twins unmet', ())
+
     async def becomes(self, game, me):
         # a new Evil Twin (the Pit-Hag's) is paired at once with a player of the other alignment, and both learn it
         await self.pair(game, me)
@@ -286,7 +305,7 @@ class EvilTwin(Minion):
 
     def execution(self, game, me, executed):
         g, twin = game.g, self.twin(game.g, me)
-        if not twin or twin.alignment == me.alignment:
+        if not twin or twin.alignment == me.alignment or not self.met(g, me):
             return None
         good = me if not me.evil else twin
         if executed is not good:
@@ -298,12 +317,11 @@ class EvilTwin(Minion):
         # whichever twin is good (a good Evil Twin too), executed alive or dead (a reading)
         return 'evil', f'{good.name}, the good twin, was executed while the Evil Twin ({me.name}) lives.'
 
-    def overrides_end(self, g, me, winner, reason):
+    def blocks_win(self, g, me, winner):
+        # "Good can't win if you both live"
         twin = self.twin(g, me)
-        if (winner == 'good' and twin and me.alive and twin.alive and twin.alignment != me.alignment
-                and g.works(me, self.name)):
-            return False  # "Good can't win if you both live": the game goes on
-        return None
+        return bool(winner == 'good' and twin and me.alive and twin.alive and twin.alignment != me.alignment
+                    and self.met(g, me) and g.works(me, self.name))
 
 
 # ---- Demons ----------------------------------------------------------------------------------------------------
@@ -1394,8 +1412,8 @@ class Klutz(Outsider):
         if g.impaired(me) or self.name not in g.abilities(me):
             failed(game, me, self.name, 'chose an evil player')
             return
-        g.winner = 'good' if me.evil else 'evil'
-        g.reason = f'{me.name}, the Klutz, chose {t}, who is evil: the {"evil" if me.evil else "good"} team loses.'
+        g.win('good' if me.evil else 'evil',
+              f'{me.name}, the Klutz, chose {t}, who is evil: the {"evil" if me.evil else "good"} team loses.')
 
 
 CHARACTERS.update({c.name: c() for c in [Witch, Cerenovus, PitHag, EvilTwin, FangGu, Vigormortis, NoDashii, Vortox,

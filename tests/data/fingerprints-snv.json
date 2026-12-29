@@ -664,9 +664,9 @@
 "players": 5,
 "seed": 5044,
 "minion": "Evil Twin",
-"sha": "29cd264fe556a34d4dd9bb7a6a178ec8e9bde18606cae2352a078443fbe6c626",
+"sha": "9c812d5fde018b8c36bd02ad19779d90bf1838c2719e16b16ed126e2cd9041f8",
 "winner": "evil",
-"days": 3,
+"days": 2,
 "starting": [
 "Artist",
 "Evil Twin",
@@ -2208,7 +2208,7 @@
 "players": 6,
 "seed": 6044,
 "minion": "Evil Twin",
-"sha": "b985c07510f1180deaa407bf464d1a315cb5aa02720acb3ab05c133c2064d3a8",
+"sha": "4a7029184a76e17b5608cd787328ea04dbf5fa12e3d96c9d7b1943a68c9d5b03",
 "winner": "evil",
 "days": 5,
 "starting": [
@@ -2784,9 +2784,9 @@
 "players": 6,
 "seed": 6080,
 "minion": "Evil Twin",
-"sha": "1c4c5c5d7ffda8601b40cd538d774c8c2680116906d373c42f32b156a09d5597",
-"winner": "good",
-"days": 8,
+"sha": "3d0d4de2da06f351d2d5a3320b242bdd6202cfe250edd68c561a1be35eca809f",
+"winner": "evil",
+"days": 5,
 "starting": [
 "Barber",
 "Evil Twin",
@@ -4243,7 +4243,7 @@
 "players": 7,
 "seed": 7067,
 "minion": "Pit-Hag",
-"sha": "f7e9a58fd5036d6afa6aa56c026735e87551f04e9d6b02855246ce1ae8350526",
+"sha": "4d59564e1d4980d4bfd36c72f8a0a00d0d2e16b43cb670b152215736acaacb5c",
 "winner": "evil",
 "days": 4,
 "starting": [
@@ -5884,9 +5884,9 @@
 "players": 8,
 "seed": 8060,
 "minion": "Evil Twin",
-"sha": "08e8e5d951575c40006a9a09f4396e53f7f90ffce6f65958438289d5e8b762f5",
-"winner": null,
-"days": 10,
+"sha": "821b94d9e0ae3c39d2549ed0da2bc6ca60fee20968cd78aef06bf7f346a7bcc8",
+"winner": "evil",
+"days": 7,
 "starting": [
 "Clockmaker",
 "Evil Twin",
@@ -6010,7 +6010,7 @@
 "players": 8,
 "seed": 8067,
 "minion": "Pit-Hag",
-"sha": "185d2265b328c1f671d739f27f77db20f35173b3056e2f14ba38a3365f2db262",
+"sha": "80da313e6200fb093b95e336972021b8e12d2505e8114b1bba9ea55dd525eb0b",
 "winner": "good",
 "days": 7,
 "starting": [
@@ -10966,7 +10966,7 @@
 "players": 11,
 "seed": 11022,
 "minion": "Cerenovus",
-"sha": "88918ef879eefa3cccd6693cdae280da60c2824de0c39957fd9bc37ac5c75f15",
+"sha": "a71fecadb042621531108a215a6a4de7ce9b129567e9120221cf960dda9e8d93",
 "winner": "good",
 "days": 9,
 "starting": [
@@ -11218,7 +11218,7 @@
 "players": 11,
 "seed": 11034,
 "minion": "Cerenovus",
-"sha": "5fca71fc2fad4bb702a9cb372590027aa7e27116da019f447906e35d1e056a84",
+"sha": "d5e7307492d8c97a47a9985090ed5148a05b9bdec0f92f9bad0e57de221b638f",
 "winner": "evil",
 "days": 9,
 "starting": [
@@ -15195,7 +15195,7 @@
 "players": 13,
 "seed": 13017,
 "minion": "Witch",
-"sha": "72e75ce590489500a1933e229dd165ec2b4ab9b63ac21163186c83e0d844edff",
+"sha": "5060b428f38d8eb00fd024e97a361acf80ebaef75b350e7afbfc96384d10d333",
 "winner": "good",
 "days": 4,
 "starting": [
@@ -15333,9 +15333,9 @@
 "players": 13,
 "seed": 13023,
 "minion": "Pit-Hag",
-"sha": "67e9f9bc0b63c4b49418e9cc2ccd27cff5a66a2a5210856b8d268cf0db9f6e68",
-"winner": "good",
-"days": 4,
+"sha": "ecfbefc662da2d3ee879b18094448941b9b1b1923285e3dc24fc6ec074c17538",
+"winner": null,
+"days": 10,
 "starting": [
 "Artist",
 "Cerenovus",
@@ -19829,7 +19829,7 @@
 "players": 15,
 "seed": 15013,
 "minion": "Witch",
-"sha": "c014e5df5e1e4c53c3f6ffca012e792d940ffb4626800ff684c869c123472e7a",
+"sha": "101d961eb7d45cfff1439d48c6e9559acb7c5afc53d2aa407bb40ccb0cc95538",
 "winner": null,
 "days": 10,
 "starting": [
@@ -20754,7 +20754,7 @@
 "players": 15,
 "seed": 15050,
 "minion": "Cerenovus",
-"sha": "af8d1b2f353b76ee4a6d1afd8684259a2ee05f23efab6e1a4d7ea27583b27dba",
+"sha": "89ee9e5ee771a79e37789636ebc05f99b42eb86d9de4280e5585aed4e426bc51",
 "winner": "good",
 "days": 6,
 "starting": [
@@ -20929,7 +20929,7 @@
 "players": 15,
 "seed": 15057,
 "minion": "Witch",
-"sha": "22323fd7c78ba5926678c12c98854abc057f1b89428c5a8a812e87bd20bf9686",
+"sha": "77f2340f9d40c6be157d1641891089659fd0e5bd412527833989a3c482625543",
 "winner": "good",
 "days": 10,
 "starting": [
@@ -21279,7 +21279,7 @@
 "players": 15,
 "seed": 15071,
 "minion": "Pit-Hag",
-"sha": "d932c6ff0760716308d400b6e954fe30aacf20ea7c332e0bcb1cd9de3a97f366",
+"sha": "13996a467759548f9fb76aba3aae75ebc27989cd8f8844e74e7b42a8b24a0824",
 "winner": "good",
 "days": 7,
 "starting": [

@@ -390,6 +390,15 @@ def preached(g, p):
     return any(p.name in chosen and g.works(g[pr], 'Preacher') for pr, chosen in g.notes.get('Preached', {}).items())
 
 
+def preached_recluse_choice(p, target):
+    """Whether an Outsider who might register as a Minion (the Recluse) does so to the Preacher who chose them, and so
+    learns it and has no ability (POLICY 'preached_recluse'): legal, but usually not one to do."""
+    return judged(yes_choice(f'Preacher:{target.name}', POLICY['preached_recluse']), 'preached_recluse',
+                  f'{p.name}, the Preacher, chose {target.name} (the {target.character}). Does {target.name} register as '
+                  'a Minion (yes: true), and so learn it and have no ability? Allowed, but rarely a good idea.',
+                  about=target.name, recipient=p.name)
+
+
 class Preacher(Townsfolk):
     name = 'Preacher'
     ability = ability(name)
@@ -399,8 +408,16 @@ class Preacher(Townsfolk):
     async def resolve_night(self, game, night):
         g = game.g
         for p, t in snv.holders(g, night, self.name):
-            if not t or kind(g[t].character) != 'Minion':
-                continue  # (its true type: a Spy is a Minion, a Recluse is not)
+            if not t:
+                continue
+            if kind(g[t].character) != 'Minion':  # (its true type: a Spy is a Minion)
+                if g.works(p, self.name) and self.may_register(g, g[t], p) and (
+                        await game.decide_judged(preached_recluse_choice(p, g[t])))['yes']:
+                    # a Recluse who registers as a Minion: still a good Outsider, but with no ability. Settled now, once:
+                    # losing the ability doesn't undo it
+                    g.notes.setdefault('Preached Recluses', {}).setdefault(p.name, {})[t] = g[t].character
+                    game.inform(g[t], f'Night {night.n}: the Preacher selected you. You have no ability.')
+                continue
             if not g.works(p, self.name):
                 snv.failed(game, p, self.name, 'a Minion kept their ability')
                 continue
@@ -410,13 +427,21 @@ class Preacher(Townsfolk):
             if rules(g[t].shown).evil:  # (a Marionette, who believes they are good, is not told: a reading)
                 game.inform(g[t], f'Night {night.n}: the Preacher selected you. You have no ability.')
 
+    @staticmethod
+    def may_register(g, q, observer):
+        """Whether Outsider q might register as a Minion to the Preacher (a sober Recluse, or a Hermit with their
+        ability). Not a Legion, whose jinx keeps their ability."""
+        return kind(q.character) == 'Outsider' and any(kind(c) == 'Minion' for c in g.registers_as(q, observer))
+
     def ongoing(self, g, me):
         # "All chosen Minions have no ability": while the Preacher has theirs (alive, sober and healthy), the players
-        # they chose who are still Minions are treated as drunk, the engine's "no ability"
+        # they chose who are still Minions are treated as drunk, the engine's "no ability"; and a Recluse who registered
+        # as one, while they are still that character
         if not g.works(me, self.name):
             return []
-        return [State(k, x, source=me.name, until=None) for x in g.notes.get('Preached', {}).get(me.name, ())
-                if kind(g[x].character) == 'Minion' for k in ('drunk', 'no ability')]
+        chosen = [x for x in g.notes.get('Preached', {}).get(me.name, ()) if kind(g[x].character) == 'Minion']
+        chosen += [x for x, c in g.notes.get('Preached Recluses', {}).get(me.name, {}).items() if g[x].character == c]
+        return [State(k, x, source=me.name, until=None) for x in chosen for k in ('drunk', 'no ability')]
 
 
 def cannibal_lie_choice(game, c, executed):
@@ -980,10 +1005,10 @@ class Leviathan(Demon):
         if game.day < 5 or g.winner or me.character != self.name or not me.alive:
             return
         mayor = any(q.character == 'Mayor' and q.alive for q in g.players)
-        if game.day == 5 and mayor and not game.executed_today and g.script.jinxed(self.name, 'Mayor'):
-            g.winner, g.reason = 'good', ('Day 5 ended with the Mayor and the Leviathan alive and no execution: good '
-                                          'wins.')
-        elif g.works(me, self.name):
+        if game.day == 5 and mayor and not game.executed_today and g.script.jinxed(self.name, 'Mayor') and g.win(
+                'good', 'Day 5 ended with the Mayor and the Leviathan alive and no execution: good wins.'):
+            return
+        if g.works(me, self.name):
             g.winner, g.reason = 'evil', f'Day {game.day} has ended with the Leviathan alive: evil wins.'
 
 

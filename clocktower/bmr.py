@@ -176,7 +176,8 @@ class Mastermind(Minion):
                 return stand
         day = g.notes.get(self.name)
         if day is None:
-            if winner == 'good' and works and self.demon_executed_today(g):
+            if winner == 'good' and works and self.demon_executed_today(g) and not g.blocked(winner):
+                # ("ending the game": with both Evil Twins alive the Demon's death doesn't, so there is no extra day)
                 g.notes[self.name] = g.day  # play one more day; the town is not told the Demon died
                 return False
             return None
@@ -197,7 +198,7 @@ class Mastermind(Minion):
     def moment(self, game, me, when):
         day = game.g.notes.get(self.name)
         if when == 'dusk' and day is not None and game.day == day + 1 and not game.g.winner:
-            game.g.winner, game.g.reason = 'good', self.no_execution
+            game.g.win('good', self.no_execution)
 
 
 # ---- Demons ----------------------------------------------------------------------------------------------------
@@ -254,9 +255,12 @@ class Pukka(Demon):
         if not g.works(pukka, self.name):
             return  # a drunk Pukka poisons nobody, and the earlier victim waits for it to sober up
         if t:
-            # lasts until the victim dies; paused while the Pukka is drunk or poisoned ("the poison resumes")
-            g.add(State('poisoned', t, source=pukka.name, until=None, ends_with_source=True, while_source_works=True,
-                        ability=g.ability(pukka, self.name).id))
+            # lasts until the victim dies; paused while the Pukka is drunk or poisoned ("the poison resumes"), except on
+            # themself: a Pukka who chooses themself is poisoned with no end (the owner's ruling, bmr-rulings.md 4)
+            g.add(State('poisoned', t, source=pukka.name, until=None, ends_with_source=True,
+                        while_source_works=t != pukka.name, ability=g.ability(pukka, self.name).id))
+            if not g.works(pukka, self.name):  # their ability is gone, so the earlier victim's poison pauses with it
+                return
         for s in earlier:  # the previously poisoned player dies (still poisoned), then is healthy
             await game.demon_attack_judged(g[s.target], pukka, night)
             g.states = [x for x in g.states if x is not s]

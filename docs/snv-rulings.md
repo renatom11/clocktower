@@ -89,12 +89,17 @@ weights are in `state.POLICY` under "Sects & Violets", marked "default, for revi
 
 ### The Evil Twin
 
-15. **The twin** is any good player at setup (uniform). Both always learn each other truly, even if the Evil Twin
-    is drunk on the first night (a reading: it is knowledge of each other, as a character change is). Option: a
-    drunk Evil Twin's pair is misinformation.
+15. **The twin** is any good player at setup (uniform). **Ruled by the owner:** while the Evil Twin is drunk or
+    poisoned, neither learns the other; they do on the first night the Evil Twin is sober and healthy (the end of
+    that night). Readings: a dead Evil Twin has no ability either; until the twins have met, their wins and losses
+    (ruling 16) do not apply; twins who have met still know each other if the Evil Twin is poisoned later.
 16. **"If the good player is executed, evil wins"**: whichever of the two is good (a good Evil Twin too), executed
     alive or dead, while the Evil Twin has their ability (alive and sober, or kept by the Vigormortis). "Good can't
-    win if you both live": both alive, and the Evil Twin sober.
+    win if you both live": both alive, and the Evil Twin sober. It stops every way good could win, not only the
+    Demon's death (`Character.blocks_win`, asked by `Grimoire.check_victory` and `Grimoire.win`: the Mayor's, the
+    Alsaahir's, a good Cult Leader's...), so the Mastermind gets no extra day either. With the Demon dead and only the
+    twins alive, evil wins: two players are left. Not yet covered: good's wins through Riot's and the Atheist's own
+    rules.
 17. **Re-pairing.** When the twins end up on the same side (a Fang Gu jump into the twin), the Storyteller picks a
     new twin of the other alignment and both are told. A new Evil Twin (the Pit-Hag's) is paired at once; on the
     final night with the Demon or a dead player when one is of the other alignment.

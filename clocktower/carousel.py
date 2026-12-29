@@ -387,8 +387,8 @@ class Damsel(Outsider):
             snv.failed(game, m if g.impaired(m) else t, self.name, 'a Minion guessed the Damsel')
             return False
         loser = 'evil' if t.evil else 'good'
-        g.winner = 'good' if t.evil else 'evil'
-        g.reason = f'{m.name}, a Minion, publicly guessed that {t.name} is the Damsel: the {loser} team loses.'
+        g.win('good' if t.evil else 'evil',
+              f'{m.name}, a Minion, publicly guessed that {t.name} is the Damsel: the {loser} team loses.')
         return False
 
 
@@ -942,7 +942,7 @@ def al_hadikhia_last_stand(g, winner, works):
         if g.day <= stand['night']:
             return False
         return 'good', 'The Al-Hadikhia was executed, and its last choice never came.'
-    if winner != 'good' or not works or not bmr.Mastermind.demon_executed_today(g):
+    if winner != 'good' or not works or not bmr.Mastermind.demon_executed_today(g) or g.blocked(winner):
         return None
     last = next(d for d in reversed(g.death_log) if g[d['player']].is_demon and not d.get('seems'))
     if g[last['player']].character != 'Al-Hadikhia':

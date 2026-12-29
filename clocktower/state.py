@@ -354,6 +354,8 @@ POLICY = {
     # batch 2 (docs/carousel-rulings.md). Default, for review.
     'priestess_info_weight': 3,     # the High Priestess's player has information, 3x as likely as another
     'balloonist_outsider': 0.5,     # the Balloonist's "+0 or +1 Outsider": one is added
+    'preached_recluse': 0.05,       # a Recluse the Preacher chooses registers as a Minion, and so has no ability: legal,
+    #                                 but usually not one to do (the owner's ruling)
     'cannibal_lie_claim': 0.8,      # a Cannibal who ate an evil player is given the ability that player claimed
     'puzzle_townsfolk': 0.8,        # the Puzzlemaster's drunk is a good Townsfolk (else any other player)
     'marionette_townsfolk': 0.8,    # the Marionette believes they are a Townsfolk (else an Outsider)
@@ -635,8 +637,8 @@ class Grimoire:
     def active(self, s):
         """Whether a state is in force now: one that lasts only while its source works is paused (not removed)
         while the source is dead, drunk or poisoned (the Courtier's drunkenness, when the Courtier is drunk). A state
-        that would pause itself is not in force, rather than the question looping: a Pukka who poisons themself is
-        not poisoned by it (and dies the next night, as the previously poisoned player)."""
+        that would pause itself is not in force, rather than the question looping. (A Pukka or a Poisoner who poisons
+        themself stays poisoned: they make that state without the pause.)"""
         if not (s.while_source_works or s.while_source_sober) or not s.source:
             return True
         if id(s) in _PAUSING:
@@ -1058,9 +1060,25 @@ class Grimoire:
                 return None
             if changed:
                 end = changed
+        if end and self.blocked(end[0]):  # good can't win now (the Evil Twin): the game goes on, unless only two are
+            if self.alive_count() > 2:  # left alive (the twins themselves, the Demon dead), which is evil's win
+                return None
+            end = 'evil', 'Only two players remain alive.'
         if end:
             self.winner, self.reason = end
         return self.winner
+
+    def blocked(self, winner):
+        """Whether an ability stops `winner`'s team from winning now (Character.blocks_win: the Evil Twin's)."""
+        return any(rules(p.character).blocks_win(self, p, winner) for p in self.players)
+
+    def win(self, winner, reason):
+        """An ability makes `winner`'s team win (the Mayor's, the Alsaahir's), unless another ability stops it (then
+        nothing happens and the game goes on). Returns whether the game was won."""
+        if self.blocked(winner):
+            return False
+        self.winner, self.reason = winner, reason
+        return True
 
     def finish(self):
         """The game is over (Game.run, however the winner was set): abilities that act as it ends (the Politician's
@@ -1251,22 +1269,36 @@ def pair_choice(g, p, ability):
                   impaired=impaired, truth=shows)
 
 
-def _pairs(ring, evil):
-    return sum(1 for i in range(len(ring)) if ring[i].name in evil and ring[(i + 1) % len(ring)].name in evil)
+def _pairs(ring, evil, clockwise=None):
+    """Pairs of neighbours in `evil`. `clockwise`, if given, is who registers as evil for the pair with the player on
+    their clockwise side (`evil` then holds for the other side)."""
+    clockwise = evil if clockwise is None else clockwise
+    return sum(1 for i in range(len(ring)) if ring[i].name in clockwise and ring[(i + 1) % len(ring)].name in evil)
 
 
 def chef_choice(g, p):
     ring = g.players
-    possible = set()
-    for combo in product(*[sorted(g.registers_evil(q)) for q in ring]):
-        possible.add(sum(1 for i in range(len(ring)) if combo[i] and combo[(i + 1) % len(ring)]))
+    regs = [sorted(g.registers_evil(q)) for q in ring]
+    by_pair = getattr(g.script, 'chef_by_pair', False)  # (a script from an older checkpoint: as it was played)
+    if by_pair:  # a player may register differently for each pair: any count from the certain pairs to the possible
+        sides = list(zip(regs, regs[1:] + regs[:1]))
+        possible = set(range(sum(1 for a, b in sides if a == b == [True]),
+                             sum(1 for a, b in sides if True in a and True in b) + 1))
+    else:
+        possible = {sum(1 for i in range(len(ring)) if combo[i] and combo[(i + 1) % len(ring)])
+                    for combo in product(*regs)}
     impaired = g.unreliable(p, 'Chef')
     values = range(0, 5) if impaired else sorted(possible)
 
     def style(r):
         if impaired and g.misinformed(p, r):
             return {'number': g.false_result(p, r, lambda r: _pairs(ring, g.false_evil(p, r)), possible)}
-        return {'number': _pairs(ring, g.sample_evil(r))}
+        evil = g.sample_evil(r)
+        # with `by_pair`, a player who may register either way and has a possibly evil player on both sides registers
+        # anew for the second pair
+        again = by_pair and any(len(regs[i]) > 1 and True in regs[i - 1] and True in regs[(i + 1) % len(ring)]
+                                for i in range(len(ring)))
+        return {'number': _pairs(ring, evil, g.sample_evil(r) if again else evil)}
     return judged(Choice(f'Chef:{p.name}', [{'number': x} for x in values], style), 'information',
                   f'How many pairs of evil players sitting next to each other does {p.name} (Chef) learn?',
                   recipient=p.name, impaired=impaired, truth=lambda v: v['number'] in possible)

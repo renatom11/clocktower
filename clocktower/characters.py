@@ -273,6 +273,11 @@ class Character:
         extra day), or a different (winner, reason)."""
         return None
 
+    def blocks_win(self, g, me, winner):
+        """Whether `me`'s ability stops `winner`'s team from winning now, however they would win (the Evil Twin: "Good
+        can't win if you both live"). Asked at every win: Grimoire.check_victory and Grimoire.win."""
+        return False
+
     def ended(self, g, me, winner, reason):
         """The game has ended with `winner` for `reason` (no override kept it going): a new reason if `me`'s ability
         acts now (the Politician changes alignment), else None."""
@@ -599,7 +604,8 @@ class Mayor(Townsfolk):
     def end_of_day(self, game, me):
         g = game.g
         if not game.executed_today and g.alive_count() == 3 and g.works(me, self.name):
-            g.winner, g.reason = 'good', 'Three players remain, there was no execution, and the Mayor lives.'
+            g.win('evil' if me.evil else 'good',  # "your team wins": an evil Mayor's too (custom scripts)
+                  'Three players remain, there was no execution, and the Mayor lives.')
 
 
 class Butler(Outsider):
@@ -789,7 +795,8 @@ class Imp(Demon):
         if target is not imp:
             await game.demon_attack_judged(target, imp, night)
             return
-        if imp.name == g.protected:  # a Monk-protected Imp cannot die, so no starpass
+        if g.safe_from_demon(imp):  # a Monk-protected Imp cannot die, so no starpass (a protection against execution
+            # only, the Devil's Advocate's, does not stop it)
             return
         before = g.alive_count()
         game.kill(imp, 'starpass')
@@ -880,6 +887,9 @@ class Script:
         # Trouble Brewing asks night choices in batches (protocol v17); other scripts wake one character at a time,
         # since their steps depend on earlier ones (the Lunatic before the Demon, the Exorcist's target, the Goon)
         self.batched_night = self.id == 'tb'
+        # whether a misregistering player may register differently for each of the Chef's pairs (state.chef_choice), as
+        # the official example has it. Not in Trouble Brewing's frozen protocol v17, unless asked for (--chef-by-pair)
+        self.chef_by_pair = self.id != 'tb'
         # official jinxes between this script's characters (none within Trouble Brewing)
         self.jinxes = {pair: text for pair, text in official.jinxes().items() if set(pair) <= set(self.all)}
 
@@ -912,7 +922,7 @@ class Script:
         s.id, s.name = name, name
         s.travellers, s.fabled, s.loric = [], [], []
         s._build(list(characters), after(list(first_night)), after(list(other_nights)))
-        s.batched_night = False
+        s.batched_night, s.chef_by_pair = False, True
         texts = jinxes if isinstance(jinxes, dict) else {tuple(p): official.jinxes()[tuple(p)] for p in jinxes}
         s.jinxes = {}
         for (a, b), text in texts.items():

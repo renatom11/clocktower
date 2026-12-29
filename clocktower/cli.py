@@ -53,12 +53,16 @@ PROTOCOLS = {'tb': PROTOCOL, 'bmr': 'bmr-v1', 'snv': 'snv-v1'}
 
 
 def protocol(script):
-    """The protocol a script's games are played under (and the folder under games/ they go to)."""
-    return PROTOCOLS.get(script.id, f'custom-{script.id}')
+    """The protocol a script's games are played under (and the folder under games/ they go to). Trouble Brewing with
+    the Chef counted by pair (--chef-by-pair) is not the frozen protocol, so its games are kept apart."""
+    by_pair = '-chef-by-pair' if script.id == 'tb' and script.chef_by_pair else ''
+    return PROTOCOLS.get(script.id, f'custom-{script.id}') + by_pair
 
 
 def script_of(args):
-    return Script(getattr(args, 'script', None) or 'tb')
+    script = Script(getattr(args, 'script', None) or 'tb')
+    script.chef_by_pair = script.chef_by_pair or bool(getattr(args, 'chef_by_pair', False))
+    return script
 
 
 @dataclass
@@ -367,6 +371,9 @@ def main(argv=None):
         p.add_argument('--script', default='tb', help='tb (Trouble Brewing, protocol v17), bmr (Bad Moon Rising), '
                                                       'snv (Sects & Violets) or a script JSON in the '
                                                       'official format')
+        p.add_argument('--chef-by-pair', action='store_true',
+                       help='Trouble Brewing: a Recluse or Spy may register differently for each pair the Chef counts, as '
+                            'in the official example (off by default: protocol v17 is frozen; other scripts always do)')
         p.add_argument('--out')
         if name in ('run', 'sim'):
             p.add_argument('--games', type=int, default=1)

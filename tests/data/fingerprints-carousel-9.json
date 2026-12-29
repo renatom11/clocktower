@@ -5239,7 +5239,7 @@
 "players": 8,
 "seed": 8024,
 "minion": "Poisoner",
-"sha": "fe9b996b41c286bd48e66d756725343e3abc8ed23b8b70a6b5723e9093660dfe",
+"sha": "9516188647dc4c508b1f523fb36441417027ae2bf7faa64564d8bc16672db3f7",
 "winner": "evil",
 "days": 3,
 "starting": [
@@ -8787,9 +8787,9 @@
 "players": 10,
 "seed": 10014,
 "minion": "Baron",
-"sha": "a7edf1c760b5673b0b85ca47a1e2042ffee110099b0353d7ef15e1fadf3d36d9",
+"sha": "8f6dd69b3b14d95f0908de9fcef69848f812580a104a4b9db736695177a2e7d0",
 "winner": "good",
-"days": 4,
+"days": 5,
 "starting": [
 "Baron",
 "Chef",
@@ -12250,7 +12250,7 @@
 "players": 11,
 "seed": 11083,
 "minion": "Scarlet Woman",
-"sha": "91cfe6cb264913424e9418e92b73b062d238aa03402135921f0d6202ecb96925",
+"sha": "742c48e9a60aab244cd9199b64b033dad0843f8885032d7773d98d6739686df2",
 "winner": "evil",
 "days": 2,
 "starting": [
@@ -12893,7 +12893,7 @@
 "players": 12,
 "seed": 12013,
 "minion": "Spy",
-"sha": "f9730a9dc66c3453f37404f9356d1576912478bb3281e1e68f8c12130508910a",
+"sha": "e05b8431ef1443f3a41012fec87f66fa2e5e9e1593123489a3eb572a15fe1d62",
 "winner": "evil",
 "days": 10,
 "starting": [
@@ -13135,7 +13135,7 @@
 "players": 12,
 "seed": 12024,
 "minion": "Poisoner",
-"sha": "f0a075e6fb48bdbf46942e1ecb1ec023d78967808464e3767dbeebda5dbde73b",
+"sha": "040a58e28e45245ded78ebc89aa08abf499d4bc763bb0a7bd8021962026d1b24",
 "winner": "evil",
 "days": 5,
 "starting": [
@@ -13773,7 +13773,7 @@
 "players": 12,
 "seed": 12053,
 "minion": "Spy",
-"sha": "2050e4d132fe61eb29e39cd131401ba9a977ea9a88e6e8b1d6684af9a380c259",
+"sha": "f26f270022f28ce74cecd364acc2d2f1028090e7ea38cbab6e5c8bf350744824",
 "winner": null,
 "days": 10,
 "starting": [
@@ -15382,7 +15382,7 @@
 "players": 13,
 "seed": 13025,
 "minion": "Spy",
-"sha": "9a1663a8c65ccbbb7ff961e821585f631717424e1d83c55b8192ca879730ec0e",
+"sha": "255a9dcd014376bb0ab954e206304228c3cbf8da99a0f7f0d373e04f710e7117",
 "winner": "good",
 "days": 4,
 "starting": [
@@ -17707,7 +17707,7 @@
 "players": 14,
 "seed": 14025,
 "minion": "Spy",
-"sha": "0bb1d9cdfc64e6af3b95539a0cfd62501b5096f9e25f4826067e5670ded229bc",
+"sha": "8d1b462e42a37526e8535ff4fcdccd6ef63908f16ae5b9c56b313a337f83e3fa",
 "winner": "good",
 "days": 6,
 "starting": [
@@ -17827,7 +17827,7 @@
 "players": 14,
 "seed": 14030,
 "minion": "Baron",
-"sha": "b3ff973e593db2b5c9baad078908ed0e387f0025a874695f17c390e1cb743dbc",
+"sha": "c60627a79c4f5ce99e12907469345c3baafc8c7e0a7734acf5457cd7d0da3fe9",
 "winner": "evil",
 "days": 1,
 "starting": [
@@ -20832,7 +20832,7 @@
 "players": 15,
 "seed": 15053,
 "minion": "Spy",
-"sha": "5e1a9f66ff1d96a1b48d64bbc6df1a5be2b451a7620856fada2a1b102910dfc1",
+"sha": "c78f8c22b0e6f3c354cce363967d3628585ae69c22ae899a3aedad472fac1e08",
 "winner": null,
 "days": 10,
 "starting": [
@@ -21582,8 +21582,8 @@
 "players": 15,
 "seed": 15083,
 "minion": "Scarlet Woman",
-"sha": "9fcb272adb68b65d4e01578ab6e1be4e2b8cbb3425abf4ce2c654f6e9a98f24a",
-"winner": null,
+"sha": "d1bf3a044a860d41431cc7000402068a053534dd7918b18f2c13911972195ae8",
+"winner": "good",
 "days": 10,
 "starting": [
 "Baron",
