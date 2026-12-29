@@ -14,9 +14,9 @@ EBMR-2 are items there of their own).
 ## Trouble Brewing
 
 `tests/examples/test_tb_examples.py`: 71 examples on the 22 characters' wiki pages, plus 1 in the almanac the wiki
-lacks (the Soldier's, with the Mayor); 64 tests, 62 passing and 2 skipped as disagreements; 8 examples not
-buildable. Trouble Brewing play is frozen (protocol v17), so these findings
-are recorded only, never fixed.
+lacks (the Soldier's, with the Mayor); 64 tests, 63 passing (the Chef's
+example 4 with an option on: ETB-1) and 1 skipped as a disagreement; 8 examples not buildable. Trouble Brewing's default
+play is frozen (protocol v17), so these findings never change it.
 
 Not buildable (each needs a Traveller): Chef 3 (an evil Scapegoat), Empath 2 (an evil Gunslinger), Undertaker 3
 (two exiled Travellers), Mayor 3 (two exiled Travellers), Recluse 5 (an evil Traveller), Saint 2 (the Gunslinger),
@@ -28,11 +28,11 @@ the Imp but as good for the pair with the Poisoner. Engine: `state.chef_choice` 
 for the whole count (every combination of each player's possible registrations), so with the Imp, the Recluse and
 the Poisoner in a row the only legal answers are 0 (the Recluse good) and 2 (the Recluse evil); forcing a 1 raises
 "illegal Storyteller value". Kind: a deliberate reading of the engine's (one registration per player per piece of
-information) that the example contradicts; no numbered ruling covers it. Frozen: recorded only. A fix would let a
-misregistering player count per pair, so `chef_choice`'s legal set would become every count from the pairs where
-both are evil for certain up to the pairs where both might be (here 0, 1 and 2); the scripted style would not need
-to change (so the scripted fingerprints could stay as they are), but the legal set and the judge's options would,
-whenever a Chef sees a Spy or a Recluse next to another evil player.
+information) that the example contradicts; no numbered ruling covers it. **Fixed, except in Trouble Brewing's default
+play**, which is frozen: a misregistering player registers anew for each pair, so `chef_choice`'s legal set is every
+count from the pairs where both are evil for certain up to the pairs where both might be (here 0, 1 and 2). Every other
+script plays so (`Script.chef_by_pair`); Trouble Brewing does with `--chef-by-pair`, whose games are kept apart from
+the rated ones (`v17-chef-by-pair`).
 
 **ETB-2. The Mayor's death passed to a player the Demon cannot kill.** Example (almanac TB: Soldier, the third
 example, not on the wiki): the Imp attacks the Mayor, the Storyteller chooses the Soldier to die instead, and since

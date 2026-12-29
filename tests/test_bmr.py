@@ -347,15 +347,23 @@ class PukkaTests(BMRTest):
         run(g.night(1))
         self.assertTrue(g.g.is_poisoned(g.g[C]))
 
-    def test_a_pukka_who_poisons_themself_is_not_poisoned_by_it_and_dies_the_next_night(self):
+    def test_a_pukka_who_poisons_themself_stays_poisoned_and_kills_nobody_again(self):
+        """The owner's ruling: poisoned with no end. The earlier victim's poison pauses, so they do not die."""
         g = self.game(self.CHARS)
-        self.answer(1, **{G: [G]})
+        self.answer(1, **{G: [B]})
         run(g.night(1))
-        self.assertFalse(g.g.is_poisoned(g.g[G]))
-        self.answer(2, **{G: [B]})
+        self.assertTrue(g.g.is_poisoned(g.g[B]))
+        self.answer(2, **{G: [G]})
         run(g.night(2))
-        self.assertFalse(g.g[G].alive)
-        self.assertEqual(g.g.check_victory(), 'good')
+        self.assertTrue(g.g.is_poisoned(g.g[G]))
+        self.assertFalse(g.g.is_poisoned(g.g[B]))
+        for n in (3, 4):
+            self.answer(n, **{G: [C]})
+            run(g.night(n))
+            self.assertTrue(g.g.is_poisoned(g.g[G]))
+            self.assertFalse(g.g.is_poisoned(g.g[C]))
+        self.assertTrue(g.g[G].alive and g.g[B].alive and g.g[C].alive)
+        self.assertIsNone(g.g.check_victory())
 
 
 class ShabalothTests(BMRTest):

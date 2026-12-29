@@ -507,7 +507,7 @@ poison ends, as the engine does). Suggested ruling: the effects pause with the a
 does not keep its ability now as not in force).
 The extreme case is a paradox (an advisory, about 1 game in 1,200 with both): the dead Poisoner, kept by the
 Vigormortis, poisons the Vigormortis, which takes away the Poisoner's ability, which would end the poison. The engine
-keeps the poison (the state is not re-examined). Suggested ruling: as the Pukka's self-poison (S&V ruling), the poison
+keeps the poison (the state is not re-examined). Suggested ruling: as the Pukka's self-poison (bmr-rulings.md, 4), the poison
 stands for its night and day, since it was placed while the ability worked.
 
 U3. **Two living players with the same Demon.** Scarlet Woman + a reviving Demon (Shabaloth), or Pit-Hag + Scarlet

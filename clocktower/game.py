@@ -1067,9 +1067,9 @@ class Game:
             self.kill(p, 'execution')
             g.executed_death = name
             if ends:
-                g.winner, g.reason = ends
+                g.win(*ends)
         if won and not g.winner:
-            g.winner, g.reason = won
+            g.win(*won)
         g.check_victory()
 
     async def virgin_judged(self, nominator, nominee):

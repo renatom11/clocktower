@@ -10,6 +10,7 @@ import random
 import unittest
 
 from clocktower.agents import ScriptedStoryteller
+from clocktower.characters import TB, Script
 from clocktower.game import ALL_NAMES, NAMES, Game
 from clocktower.llm import Reply
 from clocktower.state import Grimoire, chef_choice, empath_choice, pair_choice, setup_error
@@ -58,12 +59,13 @@ def run(coro):
 
 
 class Example(unittest.TestCase):
-    def game(self, chars, forced=None, drunk_as=None, red_herring=None):
+    def game(self, chars, forced=None, drunk_as=None, red_herring=None, script=TB):
         """A game with the Grimoire dealt as given (seat order), at day 1."""
         names = NAMES[:len(chars)]
         self.seats = {n: Seat() for n in names}
-        g = Game(self.seats, Forced(forced), names=names, seed=3, characters=chars, probes=False)
-        g.g = Grimoire(names, chars, drunk_as=drunk_as)
+        g = Game(self.seats, Forced(forced), names=names, seed=3, characters=chars, probes=False,
+                 script=script)
+        g.g = Grimoire(names, chars, drunk_as=drunk_as, script=script)
         g.g.red_herring = red_herring
         g.day, g.phase, g.g.day = 1, 'day', 1
         return g
@@ -195,12 +197,14 @@ class ChefExamples(Example):
         run(g.night(1))
         self.assertIn('there are 2 pairs', self.told(g, A)[-1])
 
-    @unittest.skip('disagrees with the example: finding ETB-1')
     def test_chef_example_4(self):
         """The Recluse sits between the Imp and the Poisoner: the Chef may learn a one, the Recluse registering as
-        evil for one pair and as good for the other. (wiki: Chef, example 4)"""
+        evil for one pair and as good for the other. (wiki: Chef, example 4; with --chef-by-pair, since Trouble
+        Brewing's default play is frozen: finding ETB-1)"""
+        script = Script('tb')
+        script.chef_by_pair = True
         chars = ['Chef', 'Imp', 'Recluse', 'Poisoner', 'Monk', 'Empath', 'Soldier']
-        g = self.game(chars, forced={'Chef': {'number': 1}})
+        g = self.game(chars, forced={'Chef': {'number': 1}}, script=script)
         self.answer(1, **{D: [E]})
         self.assertTrue(chef_choice(g.g, g.g[A]).legal({'number': 1}))
         run(g.night(1))

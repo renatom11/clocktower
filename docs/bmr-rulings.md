@@ -15,7 +15,8 @@ is a small edit in `clocktower/bmr.py` plus its test in `tests/test_bmr.py`. The
 3. **The Pukka's victim while the Pukka is drunk.** Still poisoned, or not until the Pukka sobers? **Engine: the
    poison pauses** ("the poison resumes" when the Pukka sobers up).
 4. **A Pukka that chooses itself.** Stuck poisoned forever, or not poisoned by its own poison (and dying the next
-   night as "the previously poisoned player")? **Engine: the second.**
+   night as "the previously poisoned player")? **Ruled by the owner: the first.** They are poisoned with no end, so
+   they never kill again; an earlier victim's poison pauses with the Pukka's ability, so that player does not die.
 5. **The Shabaloth's regurgitation.** It may regurgitate even on a night it isn't woken (the Exorcist), if sober;
    only a player it chose on the night before, and only if it was woken that night; a regurgitated player with a
    first-night-only ability is not woken again for it.
@@ -147,7 +148,7 @@ From a voice review (`docs/review/bmr-rulings-voice.md`). **Keep** means the eng
 | B1.1 Assassin and Zombuul | Keep | The Assassin can target the Zombuul whether it seems alive or dead, and either way it really dies. |
 | B1.2 Godfather trigger | Keep | Not executions only: the ability says "died today". |
 | B1.3 Pukka while drunk | Later | Waiting on a set of Pukka rulings the owner will provide. |
-| B1.4 Pukka choosing itself | Later | Same. |
+| B1.4 Pukka choosing itself | Poisoned with no end | Decided and built since the review (batch 1, ruling 4). |
 | B1.5 Shabaloth regurgitation | Changed (wording) | The Storyteller decides whether to regurgitate, not the Shabaloth; only a dead player it chose last night; possible on a night the Exorcist stops it, if sober. The engine already did this. The first-night-ability part waits on the fresh-instance question (below). |
 | B1.6 Devil's Advocate | Keep | A drunk or dead Devil's Advocate has no ability, so the protection fails. |
 | B1.7 Mastermind's day | Keep | |
@@ -193,5 +194,5 @@ engine re-wakes a Professor's revived player but not a regurgitated one (batch 1
 page contradicts. Suggested: wake a regurgitated "start knowing" player too (the Storyteller's choice, since it
 "may"), and for the Grandmother, show her Grandchild again (the reminder was placed at setup). For the owner.
 
-**Still open from the review:** the Pukka rulings (B1.3, B1.4); the Courtier choosing itself (B2.5); the
+**Still open from the review:** the Pukka's victim while the Pukka is drunk (B1.3); the Courtier choosing itself (B2.5); the
 fresh-instance question; a design for the Gossip in games without a judge.

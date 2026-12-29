@@ -89,8 +89,9 @@ class Alsaahir(Townsfolk):
         if right and not g.works(p, self.name):
             snv.failed(game, p, self.name, 'a right guess did not win')
         elif right:
-            g.winner, g.reason = 'good', (f'{p.name}, the Alsaahir, publicly guessed which players are the Minions and '
-                                          'which the Demons: good wins.')
+            # (nothing happens while good can't win, the Evil Twin's: they may guess again another day)
+            g.win('good', f'{p.name}, the Alsaahir, publicly guessed which players are the Minions and which the '
+                          'Demons: good wins.')
         return False
 
 
@@ -236,19 +237,19 @@ class King(Townsfolk):
     def tell_demon(self, game, me, demon):
         g = game.g
         told = g.notes.setdefault('King told', [])
-        if (me.name, demon.name) in told or not demon.alive:
-            return
+        if (me.name, demon.name) in told or not demon.alive or not g.works(me, self.name):
+            return  # (a drunk, poisoned or dead King has no ability: the Demon is told once they are well, resolve_night)
         told.append((me.name, demon.name))
         game.woken(demon)
         game.inform(demon, f'{snv.when(game)} — King: {me.name} is the King.')
 
     async def resolve_night(self, game, night):
         g = game.g
-        if night.first:
-            # "The Demon knows you are the King": every Demon in play, of a real King (a Drunk's King has no ability)
-            for k in [q for q in g.players if q.character == self.name]:
-                for d in [q for q in g.players if q.is_demon]:
-                    self.tell_demon(game, k, d)
+        # "The Demon knows you are the King": every Demon in play, of a real King (a Drunk's King has no ability), on the
+        # first night, or on the first one when the King is sober and healthy
+        for k in [q for q in g.players if q.character == self.name]:
+            for d in [q for q in g.players if q.is_demon]:
+                self.tell_demon(game, k, d)
         if not self.due(g):
             return
         for p in snv.believers(g, self.name):
@@ -344,9 +345,9 @@ async def cult_vote(game, leader):
             snv.failed(game, leader, 'Cult Leader', 'the cult did not win')
         else:
             team = leader.alignment
-            g.winner, g.reason = team, (f'Every good player joined the cult of {leader.name}, the Cult Leader '
-                                        f'({team}): {team} wins.')
-            return
+            if g.win(team, f'Every good player joined the cult of {leader.name}, the Cult Leader ({team}): {team} '
+                           'wins.'):
+                return
     game.emit('text', {'text': 'The cult vote is over.'})
 
 

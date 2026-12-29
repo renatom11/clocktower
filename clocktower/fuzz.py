@@ -118,7 +118,7 @@ ONCE = _matching(r'once per game')
 # hooks the engine asks only of a player's own character (Game.prevent_death, kill, execute, the registration
 # questions...), so an ability gained beyond it (Player.extra) does nothing through them (carousel ruling 47)
 OWN_HOOKS = ('survives', 'safe_from', 'safe_from_demon', 'redirect_attack', 'executed', 'nominated', 'protects',
-             'dies', 'registers_evil', 'registers_as', 'registers_demon_to_ft', 'overrides_end')
+             'dies', 'registers_evil', 'registers_as', 'registers_demon_to_ft', 'overrides_end', 'blocks_win')
 INERT_GAINS = {c: [h for h in OWN_HOOKS if getattr(type(x), h) is not getattr(Character, h)]
                for c, x in CHARACTERS.items()}
 INERT_GAINS = {c: hs for c, hs in INERT_GAINS.items() if hs}
@@ -280,7 +280,8 @@ class FuzzGame(Game):
 
 
 def overrides_end(c):
-    return type(rules(c)).overrides_end is not Character.overrides_end
+    return (type(rules(c)).overrides_end is not Character.overrides_end
+            or type(rules(c)).blocks_win is not Character.blocks_win)
 
 
 class Monitor:
@@ -398,20 +399,29 @@ class Monitor:
             leader = g[data['leader']]
             joined = set(data['joined'])
             if all(q.name in joined for q in g.players if not q.evil) and leader.alive \
-                    and g.works(leader, 'Cult Leader'):
+                    and g.works(leader, 'Cult Leader') and not (leader.alignment == 'good' and self.good_held()):
                 self.expect_win = ('cult', f'every good player joined {leader.name}\'s cult')
                 self.wins_seen.add('cult')
 
+    def good_held(self):
+        """Whether "good can't win if you both live" now: a working Evil Twin and their twin, on opposite teams, who have
+        met, are both alive."""
+        g = self.g
+        pairs = [(g[a], g[b]) for a, b in g.notes.get('Twins', {}).items() if a not in g.notes.get('Twins unmet', ())]
+        return any(a.character == 'Evil Twin' and a.alive and b.alive and a.evil != b.evil and not g.impaired(a)
+                   for a, b in pairs)
+
     def alsaahir(self, p, guesses):
         """A guess by a living player with the Alsaahir's ability, once a day: right (every Minion as a Minion, every
-        Demon as a Demon, and nobody else, by the Grimoire), with the ability working, good must win at once."""
+        Demon as a Demon, and nobody else, by the Grimoire), with the ability working, good must win at once, unless
+        good can't win now (good_held)."""
         g = self.g
         if not (p.alive and 'Alsaahir' in g.abilities(p) and guesses) or (p.name, self.game.day) in self.guessed:
             return
         self.guessed.add((p.name, self.game.day))
         named = {x['player']: kind(x['character']) for x in guesses if kind(x['character']) in ('Minion', 'Demon')}
         truth = {q.name: kind(q.character) for q in g.players if kind(q.character) in ('Minion', 'Demon')}
-        if named == truth and truth and g.works(p, 'Alsaahir'):
+        if named == truth and truth and g.works(p, 'Alsaahir') and not self.good_held():
             self.expect_win = ('Alsaahir', f'{p.name} (Alsaahir) guessed every Minion and Demon')
             self.wins_seen.add('Alsaahir')
 
@@ -910,6 +920,8 @@ def chef(m, p, ctx, v):
     ring = m.g.players
     n = len(ring)
     ok = _counts(ring, lambda evil: sum(1 for i in range(n) if ring[i].name in evil and ring[(i + 1) % n].name in evil))
+    if m.g.script.chef_by_pair:  # each pair settled on its own: every count from the fewest to the most
+        ok = set(range(min(ok), max(ok) + 1))
     return None if v['number'] in ok else f'{v["number"]} pairs, but the Grimoire gives {sorted(ok)}'
 
 

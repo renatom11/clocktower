@@ -757,7 +757,7 @@ class Amnesiac(Townsfolk):
         g = game.g
         if self.gift(g, me) and self.gift(g, me).id == 'mayor' and not game.executed_today and g.alive_count() == 3 \
                 and self.working(g, me) and not g.winner:
-            g.winner, g.reason = me.alignment, f'Three players remain, there was no execution, and {me.name} lives.'
+            g.win(me.alignment, f'Three players remain, there was no execution, and {me.name} lives.')
 
     async def visited(self, game, me, text):
         # "Each day, privately guess what it is": one visit a day (the engine's), alive, with the ability or believing

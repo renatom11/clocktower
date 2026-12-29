@@ -361,7 +361,10 @@ implemented.
     or evil "well ahead", else neither). The answer is the Storyteller's belief, so for a sober General every value
     is legal and a model judge may answer otherwise (no abnormal result either way); drunk or poisoned, usually
     another answer, under the Vortox never the heuristic's. Option: hold a sober General to the heuristic.
-46. **The Preacher.** A Minion is the true type (a Spy is one, a Recluse is not). A chosen Minion is told at once and
+46. **The Preacher.** A Minion is the true type (a Spy is one). **Ruled by the owner:** a Recluse may register as one
+    when chosen (the Storyteller's choice; `preached_recluse` 0.05, as it is legal but usually not one to do). They are
+    then told, as a Minion is, and stay a good Outsider with no ability while the Preacher has theirs; it is settled
+    when they are chosen, so losing the ability doesn't undo it. A chosen Minion is told at once and
     has no ability while the Preacher has theirs: dead, drunk or poisoned, the Minions get theirs back (a reading of
     the present tense). "No ability" is played as drunk, plus a `no ability` state the Poisoner checks (ruling 63). A
     Marionette chosen loses nothing they have and is not told (being told would reveal them: a reading, for review).
@@ -635,7 +638,8 @@ Leader's cult vote is a separate yes/no, not a change to the execution vote.
     whose character is a Minion, and likewise for the Demons, the dead included, by the Grimoire's truth (no
     misregistration: a Spy is a Minion, a Recluse is not; option: let a misregistering player count either way, a
     judged call). One guess a day per Alsaahir, alive (a dead one has no ability); a right guess with a working
-    ability wins for good at once, a drunk or poisoned one's is an abnormal result. Anyone may claim one, as with any
+    ability wins for good at once (nothing happens while the Evil Twin and their twin both live: good can't win; they
+    may guess again another day), a drunk or poisoned one's is an abnormal result. Anyone may claim one, as with any
     public ability; a player who claims it with no guesses is told how to name them.
 83. **The Huntsman.** "[+the Damsel]": in a dealt game, if the Damsel is on the script and not in play, she takes the
     seat of a dealt Outsider (so the counts hold), or, with none, of a Townsfolk (one more Outsider), never a Drunk,
@@ -652,7 +656,8 @@ Leader's cult vote is a separate yes/no, not a change to the execution vote.
     as the Demon (a Recluse may be shown). Drunk, poisoned or under the Vortox: any two, misinformed with the Demon
     among them.
 86. **The King.** "The Demon knows you are the King": on the first night, every Demon in play learns which player is a
-    real King (a Drunk's King has no ability: no Demon is told); a player who becomes a Demon later through a reported
+    real King (a Drunk's King has no ability: no Demon is told). While the King is drunk, poisoned or dead the Demon is
+    told nothing; they are told at the King's step on the first night the King is sober and healthy. A player who becomes a Demon later through a reported
     change (the Pit-Hag's, the Summoner's, a Fang Gu's jump) or a new King learns it then. The Imp's starpass does not
     pass it on (the engine reports no change there: an option). "If the dead equal or outnumber the living": by the
     town's view, counted at the King's step each night (the first night too, harmlessly). "1 alive character": the
